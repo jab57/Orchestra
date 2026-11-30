@@ -459,3 +459,13 @@ Facts established from the GEO series matrix labels only: GSE46306 has 44 sample
 4. **Criterion fixed in advance:** "CIN3 difference detected" = two-sided p < 0.05 AND higher methylation in CIN3 than normal. Otherwise "no difference detected". The spec's AUC 0.75 / d 0.95 "minimum useful" reference is reported alongside but is not a pass criterion.
 5. **HPV confound:** normals are all HPV negative and CIN3 all HPV positive, so a difference cannot be attributed to lesion grade rather than HPV infection. Any write-up must state this.
 6. **Licensing (conservative):** raw GSE46306 files are stored outside the repo (`C:\Dev\geo_raw\GSE46306_dl\`). Only derived group-level summaries are committed, never per-sample betas. Cite Farkas et al. 2013 and accession GSE46306.
+
+### Literature figures: unverified (note added 2026-11-30)
+
+The clinical and literature figures in this spec were NOT verified against the primary papers and must not be quoted until they are. A quick web search on 2026-11-30 suggests:
+
+- The CADM1-M18/MAL-M1 scrape panel paper appears to be Overmeer et al., Int J Cancer 2011;129:2218-2225, not "Hesselink et al., Clin Cancer Res 2011" as written above (authorship was ambiguous in the results; check the primary source). It reported the panel detecting 90% of CIN3 in scrapes (n=30), not the 86% quoted above, and 78% specificity with 70% sensitivity in hrHPV-positive women.
+- SLIT2 has some pre-invasive evidence (a 2016 Tianjin Medical Journal pyrosequencing study of cervical scrapes, about 81% sensitivity and 83% specificity at a 6.41% cut-off, and Narayan et al. 2006 on early Slit-Robo methylation), from single small studies. The statement above that only CADM1 has pre-invasive evidence is therefore too strong.
+- No study measuring ESR1 promoter methylation at CIN2/3 was found.
+
+Before any manuscript use, pull the exact citations and numbers from the primary papers.
