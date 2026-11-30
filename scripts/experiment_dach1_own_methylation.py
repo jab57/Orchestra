@@ -215,15 +215,62 @@ def stage2():
               "probe set, platform or threshold could give a different answer. Step 3 is not run.")
 
 
+def stage3():
+    """Step 3: module co-methylation, controlling for burden_index.
+
+    Fixed before computing (the spec gives no definition or pass rule):
+      - DACH1 promoter value = mean beta of ALL 8 annotation-selected promoter probes
+        (NOT the gate-passing subset, which was chosen on expression and would bias this).
+      - Targets = cBioPortal gene-level methylation of CADM1, ESR1, SLIT2 (as in the spec).
+      - Partial Spearman controlling for burden_index, df = n - 2 - 1 (own inference,
+        not scipy's pearsonr p). BH across the 3 targets. Descriptive: no verdict.
+        Positive rho = co-methylation with DACH1's promoter.
+    """
+    import numpy as np
+    import pandas as pd
+    from experiment_stage_stratified_dach1 import bh_adjust, partial_spearman, spearman
+
+    mol = pd.read_csv(PREREG["molecular_csv"]).set_index("sample_id")
+    mat = pd.read_csv(PREREG["probe_csv"], index_col=0)
+    if list(mat.columns) != list(mol.index):
+        raise ProbeError("probe matrix samples do not match the molecular file order")
+    dach1 = mat.mean(axis=0, skipna=True).to_numpy()  # mean over the 8 probes, per sample
+    if np.isnan(dach1).any():
+        raise ProbeError("a sample has no DACH1 promoter probe value")
+    burden = mol["burden_index"].to_numpy()
+    rows = []
+    for t in ["CADM1", "ESR1", "SLIT2"]:
+        y = mol[f"{t}_meth"].to_numpy()
+        raw, p_raw = spearman(dach1, y)
+        r, p, df = partial_spearman(dach1, y, burden)
+        rows.append({"target": t, "n": len(y), "rho_unadjusted": raw, "p_unadjusted": p_raw,
+                     "rho_partial_burden": r, "p_partial": p, "df": df})
+    for r, adj in zip(rows, bh_adjust([r["p_partial"] for r in rows])):
+        r["p_partial_bh"] = adj
+    out = pd.DataFrame(rows)
+    path = REPO / "revision_checks" / "dach1_own_methylation_comethylation.csv"
+    path.write_text(out.to_csv(index=False, float_format="%.6g", lineterminator="\n"),
+                    encoding="utf-8", newline="\n")
+    print(f"Header: git describe = {git_describe()}; DACH1 promoter value = mean of "
+          f"{len(mat)} probes; control = burden_index; df = n - 2 - 1; BH across 3; "
+          f"seed {PREREG['seed']} (reserved, nothing stochastic)")
+    print(out.to_string(index=False, float_format=lambda v: f"{v:.3g}"))
+    print("\nDescriptive only, no verdict. Unadjusted rho is shown for reference; the spec "
+          "says it carries no information because high-burden tumours co-methylate everything.")
+    print(f"Wrote {path.relative_to(REPO)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["1", "2"])
+    ap.add_argument("--stage", required=True, choices=["1", "2", "3"])
     args = ap.parse_args()
     try:
         if args.stage == "1":
             stage1()
         elif args.stage == "2":
             stage2()
+        elif args.stage == "3":
+            stage3()
     except ProbeError as e:
         print(f"\nHARD FAILURE: {e}", file=sys.stderr)
         return 2
