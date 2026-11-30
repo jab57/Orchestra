@@ -1,0 +1,182 @@
+r"""Companion test: is DACH1's own promoter methylated, and does it track DACH1 expression?
+
+Spec: docs/stage_analysis_spec.md, section "Companion test: is DACH1 itself methylated?".
+
+Circularity guard: cBioPortal's gene-level methylation picks, per gene, the probe most
+anti-correlated with that gene's own expression, so DACH1 methylation vs DACH1 expression
+from cBioPortal would be circular. This script uses UNSELECTED probe-level HM450 betas
+from the UCSC Xena GDC hub and selects probes from the Illumina annotation only.
+
+Built in stages, run one at a time:
+  --stage 1   fetch DACH1 promoter probes, annotate, print beta distributions. STOP.
+  --stage 2   the gate (added only after Stage 1 is reviewed)
+
+Probe selection rule (fixed here, from annotation only, never from expression):
+  gene symbol DACH1 in UCSC_RefGene_Name with, at the SAME index in
+  UCSC_RefGene_Group, one of TSS1500 / TSS200 / 5'UTR, AND
+  Relation_to_UCSC_CpG_Island == "Island".
+"""
+import argparse
+import csv
+import gzip
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+
+PREREG = {
+    "gene": "DACH1",
+    "seed": 20261124,  # reserved for future null-model extensions; nothing here is stochastic
+    "groups": ("TSS1500", "TSS200", "5'UTR"),
+    "island_value": "Island",
+    "n_samples_expected": 253,
+    "gate_rho": -0.3,          # used in Stage 2
+    "gate_alpha": 0.05,        # BH across probes, Stage 2
+    "xena_dir": Path(r"C:\Dev\xena_data\cesc_dl"),
+    "xena_file": "TCGA-CESC.methylation450.tsv.gz",
+    "manifest": Path(r"C:\Dev\xena_data\GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz"),
+    "molecular_csv": REPO / "dach1_partial_corr_cesc.csv",
+    "probe_csv": REPO / "revision_checks" / "dach1_promoter_probe_betas_cesc.csv",
+    "annot_csv": REPO / "revision_checks" / "dach1_promoter_probes_annotation.csv",
+}
+
+
+class ProbeError(Exception):
+    """Hard failure: data does not match the pre-registered expectation."""
+
+
+def select_probes():
+    """Select DACH1 promoter-island probes from the Illumina manifest (annotation only)."""
+    out, all_dach1 = [], 0
+    with gzip.open(PREREG["manifest"], "rt", encoding="latin-1") as f:
+        for line in f:
+            if line.startswith("IlmnID"):
+                header = next(csv.reader([line]))
+                break
+        ix = {c: i for i, c in enumerate(header)}
+        for row in csv.reader(f):
+            if len(row) <= ix["UCSC_RefGene_Group"]:
+                continue
+            names = row[ix["UCSC_RefGene_Name"]].split(";")
+            groups = row[ix["UCSC_RefGene_Group"]].split(";")
+            if PREREG["gene"] not in names:
+                continue
+            all_dach1 += 1
+            hit = [g for n, g in zip(names, groups)
+                   if n == PREREG["gene"] and g in PREREG["groups"]]
+            island = row[ix["Relation_to_UCSC_CpG_Island"]]
+            if hit and island == PREREG["island_value"]:
+                out.append({
+                    "probe_id": row[ix["IlmnID"]],
+                    "refgene_group": "/".join(sorted(set(hit))),
+                    "cpg_island_relation": island,
+                    "chr": row[ix["CHR"]],
+                    "mapinfo_hg19": row[ix["MAPINFO"]],
+                })
+    return out, all_dach1
+
+
+def fetch_betas(probe_ids, sample_ids):
+    """Stream the Xena file once; keep only the selected probes and the 253 samples."""
+    wanted = set(probe_ids)
+    keep15 = {s: s for s in sample_ids}  # sample_id is a 15-char barcode e.g. TCGA-2W-A8YY-01
+    betas, col_idx = {}, None
+    path = PREREG["xena_dir"] / PREREG["xena_file"]
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        header = f.readline().rstrip("\n").split("\t")
+        by15 = {}
+        for i, c in enumerate(header[1:], start=1):  # col 0 is the probe id
+            by15.setdefault(c[:15], []).append(i)
+        missing = [s for s in sample_ids if s not in by15]
+        if missing:
+            raise ProbeError(f"{len(missing)} of {len(sample_ids)} samples absent from Xena "
+                             f"file: {missing[:5]}")
+        multi = {s: by15[s] for s in sample_ids if len(by15[s]) > 1}
+        if multi:
+            raise ProbeError(f"{len(multi)} samples map to >1 Xena column (vials): "
+                             f"{list(multi.items())[:3]}")
+        col_idx = [by15[s][0] for s in sample_ids]
+        for line in f:
+            probe, _, rest = line.partition("\t")
+            if probe in wanted:
+                parts = rest.rstrip("\n").split("\t")  # parts[i-1] is column i
+                betas[probe] = [parts[i - 1] for i in col_idx]
+                if len(betas) == len(wanted):
+                    break
+    absent = wanted - set(betas)
+    if absent:
+        raise ProbeError(f"selected probes absent from the Xena file: {sorted(absent)}")
+    return betas
+
+
+def git_describe():
+    try:
+        return subprocess.run(["git", "describe", "--tags", "--always", "--dirty"], cwd=REPO,
+                              capture_output=True, text=True, check=True).stdout.strip()
+    except Exception as e:
+        return f"unavailable ({e})"
+
+
+def stage1():
+    import numpy as np
+    import pandas as pd
+    import scipy
+
+    mol = pd.read_csv(PREREG["molecular_csv"])
+    sample_ids = mol["sample_id"].tolist()
+    if len(sample_ids) != PREREG["n_samples_expected"]:
+        raise ProbeError(f"{len(sample_ids)} samples, expected {PREREG['n_samples_expected']}")
+
+    probes, n_dach1_all = select_probes()
+    print(f"Header: git describe = {git_describe()}; seed {PREREG['seed']} (reserved, "
+          f"nothing stochastic); scipy {scipy.__version__}, numpy {np.__version__}")
+    print("Annotation: Illumina HumanMethylation450 manifest v1.1 (GEO GPL13534), "
+          "coordinates hg19; Xena GDC hub betas are hg38 (probe IDs are build-independent).")
+    print(f"Filter: DACH1 in UCSC_RefGene_Name, group at same index in "
+          f"{PREREG['groups']}, Relation_to_UCSC_CpG_Island == '{PREREG['island_value']}'")
+    print(f"\nDACH1 probes in manifest (any region): {n_dach1_all}; "
+          f"promoter+island probes selected: {len(probes)}")
+    if not probes:
+        raise ProbeError("no DACH1 promoter island probes found")
+
+    betas = fetch_betas([p["probe_id"] for p in probes], sample_ids)
+
+    ann = pd.DataFrame(probes)
+    PREREG["annot_csv"].write_text(ann.to_csv(index=False, lineterminator="\n"),
+                                   encoding="utf-8", newline="\n")
+    mat = pd.DataFrame({k: pd.to_numeric(pd.Series(v), errors="coerce") for k, v in betas.items()},
+                       index=sample_ids).T
+    mat.index.name = "probe_id"
+    PREREG["probe_csv"].write_text(mat.to_csv(float_format="%.6g", lineterminator="\n"),
+                                   encoding="utf-8", newline="\n")
+
+    print(f"\nSamples: {len(sample_ids)} (all matched to one Xena column each)")
+    print("\nProbe | group | island | chr:pos(hg19) | n | NA | min | Q1 | median | Q3 | max")
+    for p in probes:
+        v = mat.loc[p["probe_id"]].astype(float)
+        q = v.quantile([0.25, 0.5, 0.75])
+        print(f"{p['probe_id']} | {p['refgene_group']} | {p['cpg_island_relation']} | "
+              f"{p['chr']}:{p['mapinfo_hg19']} | {int(v.notna().sum())} | {int(v.isna().sum())} | "
+              f"{v.min():.3f} | {q[0.25]:.3f} | {q[0.5]:.3f} | {q[0.75]:.3f} | {v.max():.3f}")
+    print(f"\nWrote {PREREG['annot_csv'].relative_to(REPO)} and "
+          f"{PREREG['probe_csv'].relative_to(REPO)}")
+    print("Stage 1 done. No correlation computed.")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", required=True, choices=["1"])
+    args = ap.parse_args()
+    try:
+        if args.stage == "1":
+            stage1()
+    except ProbeError as e:
+        print(f"\nHARD FAILURE: {e}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
