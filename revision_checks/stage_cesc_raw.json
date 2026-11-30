@@ -1,0 +1,2106 @@
+{
+ "study_id": "cesc_tcga",
+ "fetched": "2026-11-30",
+ "data": [
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMUJFOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1BE",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMUJGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1BF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMUJJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1BI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMUJKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1BJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMUJLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1BK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMUJMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1BL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMUJNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1BM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU01OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1M5",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU02OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1M6",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU03OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1M7",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU04OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1M8",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU05OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1M9",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1FOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1ME",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1GOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1MF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FWC1BMUg1OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EX-A1H5",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1CSS1BMjBBOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-BI-A20A",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMFROOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A0TN",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMUJOOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1BN",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1IOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1MH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1JOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1MI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1KOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1MJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1LOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1MK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1MOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1ML",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1OOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1MN",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1QOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1MP",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMU1ROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1MQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BMU85OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A1O9",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BMU9BOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A1OA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BMU9COmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A1OB",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BMU9DOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A1OC",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BMU9EOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A1OD",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BMVFUOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A1QT",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BMjNLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A23K",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BMjNMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A23L",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1ERy1BMktLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DG-A2KK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1ERy1BMktMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DG-A2KL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1ERy1BMktNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DG-A2KM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMkdaOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2GZ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMkgwOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2H0",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMkgxOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2H1",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMklQOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2IP",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMklSOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2IR",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMkxUOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A2LT",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMkxWOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A2LV",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMkxYOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A2LX",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMkxZOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A2LY",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMk0xOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A2M1",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMk0yOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A2M2",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1ERy1BMktKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DG-A2KJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlBJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2PI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlBLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2PK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlBMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2PL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlBNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2PM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlI3OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2R7",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlI4OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2R8",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlI5OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2R9",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJBOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJCOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RB",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJDOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RC",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJFOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RE",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IA2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJPOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RO",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BMlFHOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A2QG",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMUJROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A1BQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMkxaOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A2LZ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BM0hEOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A3HD",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BM0hGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A3HF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BM0hMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A3HL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BM0hROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A3HQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage II"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BM0hSOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A3HR",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage II"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BM0hTOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A3HS",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BM0hVOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A3HU",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage II"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJEOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RD",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BMlJOOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A2RN",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BM0dKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A3GJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BM0dLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A3GK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BM0dNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A3GM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FSy1BM0dOOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EK-A3GN",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BM0VPOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A3EO",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BM0haOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A3HZ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1IRy1BMlBBOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-HG-A2PA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1JUi1BM0w3OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-IR-A3L7",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1JUi1BM0xDOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-IR-A3LC",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1JUi1BM0xIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-IR-A3LH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1JUi1BM0xJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-IR-A3LI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1JUi1BM0xLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-IR-A3LK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1JUi1BM0xMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-IR-A3LL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BM0xROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A3LQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BM0hUOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A3HT",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BM1FFOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A3QE",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FWC1BM0wxOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EX-A3L1",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BM0hZOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A3HY",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BM05JOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A3NI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1ITS1BM0pKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-HM-A3JJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1ITS1BM0pLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-HM-A3JK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KWC1BM1BaOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JX-A3PZ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KWC1BM1EwOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JX-A3Q0",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage III"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KWC1BM1E4OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JX-A3Q8",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BMkxTOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A2LS",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BM0hFOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A3HE",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1ERy1BMktIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DG-A2KH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BMVFTOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A1QS",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BM1FEOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A3QD",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FWC1BMUg2OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EX-A1H6",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BM1RROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A3TQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BM1RYOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A3TX",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BM1dCOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A3WB",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BM1lROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A3YQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1JUi1BM0xBOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-IR-A3LA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1JUi1BM0xGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-IR-A3LF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BM1k0OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A3Y4",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNDEwOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A410",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNDExOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A411",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNDM5OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A439",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNDNCOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A43B",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FWC1BNDQ5OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EX-A449",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BNDBKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A40J",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1JUi1BM0xCOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-IR-A3LB",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1MUC1BNEFVOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-LP-A4AU",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1MUC1BNEFWOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-LP-A4AV",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1MUC1BNEFXOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-LP-A4AW",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1MUC1BNEFYOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-LP-A4AX",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNDRTOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A44S",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNEJBOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A4BA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNTBFOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A50E",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNTU2OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A556",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BNTdHOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A57G",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1ITS1BNFM2OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-HM-A4S6",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NVS1BNTFZOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MU-A51Y",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NWS1BNUJEOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MY-A5BD",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NWS1BNUJFOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MY-A5BE",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NWS1BNUJGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MY-A5BF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BNVJROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A5RQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNUZPOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A5FO",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNU85OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A5O9",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNVpEOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A5ZD",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNVpFOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A5ZE",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNVpGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A5ZF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BNVhWOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A5XV",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KVy1BNVZHOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JW-A5VG",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KVy1BNVZIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JW-A5VH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KVy1BNVZJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JW-A5VI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KVy1BNVZKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JW-A5VJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KVy1BNVZLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JW-A5VK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KVy1BNVZMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JW-A5VL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KWC1BNVFWOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JX-A5QV",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1MUC1BNVUyOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-LP-A5U2",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1MUC1BNVUzOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-LP-A5U3",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1RMS1BNVIxOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-Q1-A5R1",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN0NHOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7CG",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN0NKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7CJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN0NLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7CK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN0NMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7CL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNzhSOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A78R",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FWC1BNjlMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EX-A69L",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FWC1BNjlNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EX-A69M",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KVy1BNjlCOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JW-A69B",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NVS1BNVlJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MU-A5YI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IA1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1RMS1BNkRUOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-Q1-A6DT",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage I"
+  },
+  {
+   "uniquePatientKey": "VENHQS1RMS1BNkRWOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-Q1-A6DV",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1RMS1BNkRXOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-Q1-A6DW",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage I"
+  },
+  {
+   "uniquePatientKey": "VENHQS1RMS1BNzNPOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-Q1-A73O",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1RMS1BNzNQOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-Q1-A73P",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1RMS1BNzNROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-Q1-A73Q",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage I"
+  },
+  {
+   "uniquePatientKey": "VENHQS1SMi1BNjlWOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-R2-A69V",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN0NIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7CH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN0NNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7CM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN1VFOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7UE",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BNlFYOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A6QX",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1GVS1BNzcwOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-FU-A770",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1ITS1BNlcyOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-HM-A6W2",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1MUC1BN0hVOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-LP-A7HU",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage II"
+  },
+  {
+   "uniquePatientKey": "VENHQS1RMS1BNzNSOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-Q1-A73R",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage I"
+  },
+  {
+   "uniquePatientKey": "VENHQS1RMS1BNzNTOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-Q1-A73S",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1SQS1BNzQxOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-RA-A741",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN0NPOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7CO",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN1VDOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7UC",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN1VIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7UH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN1gzOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7X3",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BN1dGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A7WF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BN1dIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A7WH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BN1dJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A7WI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KVy1BODUyOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JW-A852",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1VQy1BN1BEOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-UC-A7PD",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1VQy1BN1BGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-UC-A7PF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN1VJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7UI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN1g1OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7X5",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN1g4OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7X8",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NVS1BOEpNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MU-A8JM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1QTi1BOE1BOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-PN-A8MA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOEVCOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8EB",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOEVDOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8EC",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOEVHOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8EG",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOEVIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8EH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1YUy1BOFRKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-XS-A8TJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS0yVy1BOFlZOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-2W-A8YY",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOFhIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A8XH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOFhJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A8XI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOFhKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A8XJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOFlROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A8YQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOFlSOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A8YR",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOFlUOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A8YT",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOFpaOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A8ZZ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOTAyOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A902",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOTA1OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A905",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BOTA3OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A907",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FWC1BOFlGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EX-A8YF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1HSC1BOURBOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-GH-A9DA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NWS1BOTEzOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MY-A913",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOEVJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8EI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOEVKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8EJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOEVLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8EK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOEVMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8EL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOFE4OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8Q8",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOFE5OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8Q9",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOFFBOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8QA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOFFDOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8QC",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOFFGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8QF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOFFIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8QH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOFFNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A8QM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTRXOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A94W",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BOFFROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-A8QQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BOFFSOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-A8QR",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage I"
+  },
+  {
+   "uniquePatientKey": "VENHQS00Si1BQTFKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-4J-AA1J",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1DNS1BN1hDOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-C5-A7XC",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1FQS1BOTdOOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-EA-A97N",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1KVy1BQVZIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-JW-AAVH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NQS1BQTNXOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MA-AA3W",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NQS1BQTNZOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MA-AA3Y",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NQS1BQTNaOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MA-AA3Z",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NQS1BQTQxOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MA-AA41",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NQS1BQTQyOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MA-AA42",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTRYOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A94X",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTRZOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A94Y",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTRaOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A94Z",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTUyOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A952",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTUzOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A953",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTU0OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A954",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1IRy1BOVNDOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-HG-A9SC",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NQS1BQTNYOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MA-AA3X",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1NQS1BQTQzOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-MA-AA43",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1VQy1BN1BHOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-UC-A7PG",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1VQy1BN1BJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-UC-A7PI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTUwOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A950",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTU3OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A957",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTU4OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A958",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOTU5OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A959",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVU1OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9U5",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVU2OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9U6",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVU3OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9U7",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVBOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVCOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UB",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVDOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UC",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVEOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UD",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UH",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVPOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UO",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVQOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UP",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVROmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UQ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVSOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UR",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVUOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UT",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVVOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UU",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVWOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UV",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVZOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UY",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVVaOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9UZ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVYwOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9V0",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVYxOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9V1",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVYyOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9V2",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVYzOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9V3",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVY0OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9V4",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IVA"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BOVY1OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-A9V5",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1WUy1BQTYyOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-VS-AA62",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVg0OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAX4",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage II"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVg4OmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAX8",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVhBOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAXA",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB1"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVhCOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAXB",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVhEOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAXD",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVhGOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAXF",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVhJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAXI",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVhKOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAXJ",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVhOOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAXN",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB2"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVhUOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAXT",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQVhVOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AAXU",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQjBIOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AB0H",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aSi1BQjBJOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZJ-AB0I",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1aWC1BQTVYOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-ZX-AA5X",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1CSS1BMFZSOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-BI-A0VR",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1CSS1BMFZTOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-BI-A0VS",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUi1BMFpMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DR-A0ZL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUi1BMFpNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DR-A0ZM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IIIB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BMFZLOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A0VK",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BMFZMOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A0VL",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BMFZNOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A0VM",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  },
+  {
+   "uniquePatientKey": "VENHQS1EUy1BMFZOOmNlc2NfdGNnYQ",
+   "patientId": "TCGA-DS-A0VN",
+   "studyId": "cesc_tcga",
+   "clinicalAttributeId": "CLINICAL_STAGE",
+   "value": "Stage IB"
+  }
+ ]
+}
