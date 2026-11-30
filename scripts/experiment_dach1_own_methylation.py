@@ -14,7 +14,8 @@ Built in stages, run one at a time:
 Probe selection rule (fixed here, from annotation only, never from expression):
   gene symbol DACH1 in UCSC_RefGene_Name with, at the SAME index in
   UCSC_RefGene_Group, one of TSS1500 / TSS200 / 5'UTR, AND
-  Relation_to_UCSC_CpG_Island == "Island".
+  Relation_to_UCSC_CpG_Island in {Island, N_Shore, S_Shore}  (AMENDED; original was Island only
+  and matched no DACH1 probes, see the spec's amendment note).
 """
 import argparse
 import csv
@@ -30,7 +31,10 @@ PREREG = {
     "gene": "DACH1",
     "seed": 20261124,  # reserved for future null-model extensions; nothing here is stochastic
     "groups": ("TSS1500", "TSS200", "5'UTR"),
-    "island_value": "Island",
+    # ORIGINAL rule was island only ("Island"); it matched 0 DACH1 probes (all 8 promoter
+    # probes are S_Shore). Amended 2026-11-30, before any methylation value was viewed:
+    # island OR shore. See docs/stage_analysis_spec.md, "Amendment to the companion test".
+    "island_values": ("Island", "N_Shore", "S_Shore"),
     "n_samples_expected": 253,
     "gate_rho": -0.3,          # used in Stage 2
     "gate_alpha": 0.05,        # BH across probes, Stage 2
@@ -67,7 +71,7 @@ def select_probes():
             hit = [g for n, g in zip(names, groups)
                    if n == PREREG["gene"] and g in PREREG["groups"]]
             island = row[ix["Relation_to_UCSC_CpG_Island"]]
-            if hit and island == PREREG["island_value"]:
+            if hit and island in PREREG["island_values"]:
                 out.append({
                     "probe_id": row[ix["IlmnID"]],
                     "refgene_group": "/".join(sorted(set(hit))),
@@ -135,7 +139,8 @@ def stage1():
     print("Annotation: Illumina HumanMethylation450 manifest v1.1 (GEO GPL13534), "
           "coordinates hg19; Xena GDC hub betas are hg38 (probe IDs are build-independent).")
     print(f"Filter: DACH1 in UCSC_RefGene_Name, group at same index in "
-          f"{PREREG['groups']}, Relation_to_UCSC_CpG_Island == '{PREREG['island_value']}'")
+          f"{PREREG['groups']}, Relation_to_UCSC_CpG_Island in {PREREG['island_values']} "
+          "(amended from Island-only, which matched 0 probes)")
     print(f"\nDACH1 probes in manifest (any region): {n_dach1_all}; "
           f"promoter+island probes selected: {len(probes)}")
     if not probes:
@@ -146,8 +151,8 @@ def stage1():
     ann = pd.DataFrame(probes)
     PREREG["annot_csv"].write_text(ann.to_csv(index=False, lineterminator="\n"),
                                    encoding="utf-8", newline="\n")
-    mat = pd.DataFrame({k: pd.to_numeric(pd.Series(v), errors="coerce") for k, v in betas.items()},
-                       index=sample_ids).T
+    mat = pd.DataFrame({k: pd.to_numeric(pd.Series(v, dtype=object), errors="coerce").to_numpy()
+                        for k, v in betas.items()}, index=sample_ids).T
     mat.index.name = "probe_id"
     PREREG["probe_csv"].write_text(mat.to_csv(float_format="%.6g", lineterminator="\n"),
                                    encoding="utf-8", newline="\n")

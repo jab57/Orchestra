@@ -440,3 +440,11 @@ These resolve two ambiguities in the rules table above. They were fixed before a
 1. **Purity-adjusted threshold.** The purity-adjusted result must keep its sign and have **BH-adjusted p < 0.05** within its own family of three (the second BH family described above), not raw p < 0.05.
 2. **Overall stage I verdict.** Stage I **passes for a target only if both** the unadjusted test (rho < 0, BH p < 0.05) **and** the purity-adjusted test (same sign, BH p < 0.05 in its own family) pass. If only the unadjusted test passes, the verdict is `fail` (not established under the prespecified rule), and the purity-adjusted result is reported alongside. CADM1 is reported on its own line as the lead target, as already specified.
 3. **Prerequisite check.** `burden_index` is present in `dach1_partial_corr_cesc.csv` (columns: sample_id, DACH1_expr, burden_index, CADM1_meth, ESR1_meth, SLIT2_meth, EDNRB_meth). GSE46306 group sizes (20 normal, 18 CIN3, 6 cancer) are unverified and must be checked at download before the step 4 power figures are quoted.
+
+### Amendment to the companion test (2026-11-30, before any DACH1 promoter methylation value was viewed)
+
+**Original rule (as written above):** DACH1 probes annotated TSS1500, TSS200 or 5'UTR AND within a CpG island (`Relation_to_UCSC_CpG_Island == "Island"`).
+
+**Original result:** zero probes. DACH1 has 29 probes on the HM450 array (manifest v1.1, GPL13534); the 8 promoter-region probes (cg06524757, cg07061916, cg18041207 TSS200; cg11664313, cg12247968 TSS1500; cg01311064, cg16183813, cg26413827 5'UTR/1stExon) are all annotated `S_Shore`, none `Island`. The prespecified assay therefore cannot be run as originally defined. The script's hard guard stopped the run (commit 43bfb31).
+
+**Amended rule (author-approved 2026-11-30):** promoter-region probes (TSS1500, TSS200 or 5'UTR) that are in a CpG island OR a CpG island shore (`Island`, `N_Shore`, `S_Shore`). This is annotation-only selection and, for DACH1, equals all promoter-region probes (8). The gate is unchanged: any probe with rho < -0.3 and BH p < 0.05 across the probes. Any write-up must say the original island-only rule matched no probes and that the shore-inclusive rule is an amendment, not the original design. A result under the amended rule is not a result under the prespecified rule.
