@@ -9,7 +9,8 @@ from the UCSC Xena GDC hub and selects probes from the Illumina annotation only.
 
 Built in stages, run one at a time:
   --stage 1   fetch DACH1 promoter probes, annotate, print beta distributions. STOP.
-  --stage 2   the gate (added only after Stage 1 is reviewed)
+  --stage 2   the gate: Spearman of each promoter probe vs DACH1 expression, BH across probes.
+              If it fails, STOP; step 3 (module co-methylation) is NOT run.
 
 Probe selection rule (fixed here, from annotation only, never from expression):
   gene symbol DACH1 in UCSC_RefGene_Name with, at the SAME index in
@@ -44,6 +45,7 @@ PREREG = {
     "molecular_csv": REPO / "dach1_partial_corr_cesc.csv",
     "probe_csv": REPO / "revision_checks" / "dach1_promoter_probe_betas_cesc.csv",
     "annot_csv": REPO / "revision_checks" / "dach1_promoter_probes_annotation.csv",
+    "gate_csv": REPO / "revision_checks" / "dach1_own_methylation_gate.csv",
 }
 
 
@@ -170,13 +172,58 @@ def stage1():
     print("Stage 1 done. No correlation computed.")
 
 
+def stage2():
+    """The gate. Pass if ANY probe has rho < gate_rho AND BH p < gate_alpha (BH across probes).
+
+    Pairwise-complete Spearman (no imputation; samples missing a probe are dropped for that
+    probe only, n reported). No alternative threshold is explored on failure.
+    """
+    import pandas as pd
+    from experiment_stage_stratified_dach1 import bh_adjust, spearman
+
+    mol = pd.read_csv(PREREG["molecular_csv"]).set_index("sample_id")
+    mat = pd.read_csv(PREREG["probe_csv"], index_col=0)
+    ann = pd.read_csv(PREREG["annot_csv"]).set_index("probe_id")
+    if list(mat.columns) != list(mol.index):
+        raise ProbeError("probe matrix samples do not match the molecular file order")
+    rows = []
+    for pid in mat.index:
+        ok = mat.loc[pid].notna()
+        rho, p = spearman(mol.loc[ok[ok].index, "DACH1_expr"], mat.loc[pid][ok])
+        rows.append({"probe_id": pid, "refgene_group": ann.loc[pid, "refgene_group"],
+                     "cpg_island_relation": ann.loc[pid, "cpg_island_relation"],
+                     "n": int(ok.sum()), "rho": rho, "p_raw": p})
+    for r, adj in zip(rows, bh_adjust([r["p_raw"] for r in rows])):
+        r["p_bh"] = adj
+        r["passes_gate"] = bool(r["rho"] < PREREG["gate_rho"] and adj < PREREG["gate_alpha"])
+    out = pd.DataFrame(rows)
+    PREREG["gate_csv"].write_text(
+        out.to_csv(index=False, float_format="%.6g", lineterminator="\n"),
+        encoding="utf-8", newline="\n")
+    print(f"Header: git describe = {git_describe()}; gate: rho < {PREREG['gate_rho']} and "
+          f"BH p < {PREREG['gate_alpha']} across {len(rows)} probes; seed {PREREG['seed']} "
+          "(reserved, nothing stochastic)")
+    print(out.to_string(index=False, float_format=lambda v: f"{v:.3g}"))
+    passed = bool(out["passes_gate"].any())
+    print(f"\nGATE {'PASSED' if passed else 'FAILED'}: "
+          f"{int(out['passes_gate'].sum())} of {len(out)} probes pass.")
+    if not passed:
+        print("No evidence of a sufficiently strong DACH1 promoter-methylation association was "
+              "detected under the prespecified assay and threshold, so the proposed "
+              "promoter-methylation biomarker route is not supported by this experiment. This is "
+              "not proof that DACH1 expression loss is methylation-independent: a different "
+              "probe set, platform or threshold could give a different answer. Step 3 is not run.")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["1"])
+    ap.add_argument("--stage", required=True, choices=["1", "2"])
     args = ap.parse_args()
     try:
         if args.stage == "1":
             stage1()
+        elif args.stage == "2":
+            stage2()
     except ProbeError as e:
         print(f"\nHARD FAILURE: {e}", file=sys.stderr)
         return 2
