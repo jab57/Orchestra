@@ -416,13 +416,136 @@ def step_c() -> None:
     print(f"Wrote {out.relative_to(REPO)}")
 
 
+def render_results(rows) -> str:
+    lines = [",".join(RESULT_COLS)]
+    for r in rows:
+        lines.append(",".join(_fmt(r[c]) for c in RESULT_COLS))
+    return "\n".join(lines) + "\n"
+
+
+def _git_describe() -> str:
+    import subprocess
+
+    try:
+        return subprocess.run(["git", "describe", "--tags", "--always", "--dirty"],
+                              cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
+    except Exception as e:  # provenance only; never affects results
+        return f"unavailable ({e})"
+
+
+def step_d() -> None:
+    """Write results + report, then recompute and confirm the results are identical.
+
+    The provenance header lives only in the report, so the idempotence check
+    (results file only) is unaffected by run metadata.
+    """
+    import numpy as np
+    import scipy
+
+    matched, unmatched, merged_all = build_cohort()
+    rows, _ = analyse(matched, merged_all)
+    text = render_results(rows)
+    res_path = REPO / "revision_checks" / "stage_stratified_results.csv"
+    res_path.write_text(text, encoding="utf-8", newline="\n")
+
+    # Idempotence: recompute from the cached inputs and compare the results text.
+    rows2, _ = analyse(*build_cohort()[::2])
+    if render_results(rows2) != text:
+        raise StageError("results are not identical on a second computation")
+
+    fetched = json.loads(PREREG["raw_cache"].read_text(encoding="utf-8"))["fetched"]
+    per_stratum = {k: int((matched["stage_collapsed"] == k).sum()) for k in _STAGE_ORDER[::-1]}
+
+    def row(stratum, target):
+        return next(r for r in rows if r["stratum"] == stratum and r["target"] == target)
+
+    md = []
+    md.append("# Stage-stratified DACH1 methylation analysis (CESC) - report\n")
+    md.append("## Provenance\n")
+    md.append(f"- Orchestra repo: `git describe --tags --always --dirty` = `{_git_describe()}`")
+    md.append(f"- cBioPortal study: `{PREREG['study_id']}` (legacy), attribute "
+              f"`{PREREG['stage_attribute']}`, stage data fetched {fetched} (cached, not re-fetched)")
+    md.append(f"- scipy {scipy.__version__}, numpy {np.__version__}")
+    md.append(f"- Seed: {PREREG['seed']}. Reserved for future permutation/null-model extensions; "
+              "nothing in this analysis is stochastic, so the seed does not affect any result.")
+    md.append(f"- Matched cohort: {len(matched)} of {len(merged_all)} samples "
+              f"(unmatched IDs: `revision_checks/stage_join_unmatched.csv`)")
+    md.append("- Per-stratum n used: " + ", ".join(f"stage {k} = {v}" for k, v in per_stratum.items()))
+    md.append("")
+    md.append("## Status\n")
+    md.append("Prespecified stratified follow-up on the discovery cohort. It is **not** replication "
+              "or validation: stage I is a subset of the cohort in which the pooled association was "
+              "found. Findings are descriptive and computationally derived (bulk tumour data).\n")
+    md.append("## Pre-registered rule\n")
+    md.append("Stage I only; CADM1 (lead), ESR1, SLIT2; Spearman two-sided; a target passes only if "
+              "(a) rho < 0 with BH p < 0.05 across the 3 targets AND (b) the purity-adjusted partial "
+              "Spearman (ABSOLUTE purity, df = n - 2 - 1) keeps the sign with BH p < 0.05 across its "
+              "own separate family of 3. EDNRB is exploratory and outside both families. Strata with "
+              "n < 100 get `not_interpreted`. No stage-comparison test was performed (see below).\n")
+    md.append("## Stage I result (primary)\n")
+    md.append("| Target | n | rho | p (raw) | p (BH) | purity n | rho (purity-adj) | p (purity, BH) | Verdict |")
+    md.append("|---|---|---|---|---|---|---|---|---|")
+    for t in PREREG["primary_targets"]:
+        r = row("I", t)
+        lead = " (lead)" if t == "CADM1" else ""
+        md.append(f"| {t}{lead} | {r['n']} | {r['rho']:.3f} | {r['p_raw']:.3g} | {r['p_bh']:.3g} | "
+                  f"{r['n_purity']} | {r['rho_purity_adj']:.3f} | {r['p_purity_bh']:.3g} | {r['verdict']} |")
+    e = row("I", "EDNRB")
+    md.append(f"| EDNRB (exploratory) | {e['n']} | {e['rho']:.3f} | {e['p_raw']:.3g} | - | "
+              f"{e['n_purity']} | {e['rho_purity_adj']:.3f} | - | not_interpreted |\n")
+    passed = [t for t in PREREG["primary_targets"] if row("I", t)["verdict"] == "pass"]
+    md.append(f"**Summary:** {len(passed)} of 3 primary targets passed ({', '.join(passed) or 'none'}). "
+              "CADM1, the lead target, did not pass; the relationship was not established for it in "
+              "stage I under the prespecified thresholds. Do not read this as the pooled association "
+              "being carried by later stages: that would be a stage-dependent claim these strata "
+              "cannot support.\n")
+    md.append("## Secondary strata (no verdict)\n")
+    md.append("Stages II, III and IV are underpowered (n < 100) and are reported without "
+              "interpretation.\n")
+    md.append("| Stratum | Target | n | rho | p (raw) | rho (purity-adj) | Power at alpha 0.05 | Min detectable abs(rho) |")
+    md.append("|---|---|---|---|---|---|---|---|")
+    for s in ["II", "III", "IV"]:
+        for t in PREREG["primary_targets"] + PREREG["exploratory_targets"]:
+            r = row(s, t)
+            md.append(f"| {s} | {t} | {r['n']} | {r['rho']:.3f} | {r['p_raw']:.3g} | "
+                      f"{r['rho_purity_adj']:.3f} | {r['power_at_observed']:.2f} | {r['min_detectable_rho']:.3f} |")
+    md.append("")
+    md.append("## Pooled reference (all 253), for drift check\n")
+    md.append("| Target | rho | published rho | p | published p |")
+    md.append("|---|---|---|---|---|")
+    for t in PREREG["primary_targets"] + PREREG["exploratory_targets"]:
+        r = row("pooled_all_253", t)
+        pr, pp = POOLED_PUBLISHED[t]
+        md.append(f"| {t} | {r['rho']:.3f} | {pr} | {r['p_raw']:.3g} | {pp:.2g} |")
+    md.append("")
+    md.append("## Power\n")
+    md.append("Recomputed from the actual matched counts with the Fisher-z approximation at each "
+              "target's pooled |rho|, alpha 0.05 (columns `power_at_observed`) and the Bonferroni "
+              "planning alpha 0.0167 (`power_at_alpha_0.0167_bonferroni_planning`, a conservative "
+              "planning reference, not equivalent to BH). Stage I is n=126, smaller than the n~137 "
+              "the spec projected.\n")
+    md.append("## What was deliberately not done\n")
+    md.append("- No Fisher r-to-z or other early-vs-late difference test. At n=196 early vs n=57 late "
+              "and rho~-0.25, a significant early result beside a null late result is the expected "
+              "outcome of unequal sample size, not evidence of stage dependence.")
+    md.append("- No claims about CIN lesions, detection or screening performance; TCGA holds no "
+              "pre-invasive samples.\n")
+    md.append("Wet-lab confirmation is required for any biological interpretation.\n")
+    (REPO / "revision_checks" / "stage_stratified_report.md").write_text(
+        "\n".join(md), encoding="utf-8", newline="\n")
+    print("Wrote revision_checks/stage_stratified_results.csv and stage_stratified_report.md")
+    print("Idempotence (in-process recompute): identical.")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--step", required=True, choices=["A", "B", "C"])
+    ap.add_argument("--step", required=True, choices=["A", "B", "C", "D"])
     args = ap.parse_args()
     try:
         if args.step == "A":
             step_a()
+        elif args.step == "D":
+            step_d()
         elif args.step == "C":
             step_c()
         elif args.step == "B":
