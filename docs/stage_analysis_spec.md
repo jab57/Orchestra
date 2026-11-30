@@ -448,3 +448,14 @@ These resolve two ambiguities in the rules table above. They were fixed before a
 **Original result:** zero probes. DACH1 has 29 probes on the HM450 array (manifest v1.1, GPL13534); the 8 promoter-region probes (cg06524757, cg07061916, cg18041207 TSS200; cg11664313, cg12247968 TSS1500; cg01311064, cg16183813, cg26413827 5'UTR/1stExon) are all annotated `S_Shore`, none `Island`. The prespecified assay therefore cannot be run as originally defined. The script's hard guard stopped the run (commit 43bfb31).
 
 **Amended rule (author-approved 2026-11-30):** promoter-region probes (TSS1500, TSS200 or 5'UTR) that are in a CpG island OR a CpG island shore (`Island`, `N_Shore`, `S_Shore`). This is annotation-only selection and, for DACH1, equals all promoter-region probes (8). The gate is unchanged: any probe with rho < -0.3 and BH p < 0.05 across the probes. Any write-up must say the original island-only rule matched no probes and that the shore-inclusive rule is an amendment, not the original design. A result under the amended rule is not a result under the prespecified rule.
+
+### Decisions recorded before the CIN go/no-go comparison (companion test step 4; 2026-11-30, before any GSE46306 methylation value was opened)
+
+Facts established from the GEO series matrix labels only: GSE46306 has 44 samples (HM450, all cervix): 20 normal (all HPV negative), 17 CIN3 (all HPV positive), 6 cancer (all HPV positive), and 1 sample (GSM1128506) with no disease or HPV label. The spec's "18 CIN3" does not match the labels; the unlabelled sample is excluded and named in the output, not assigned to a group.
+
+1. **Groups compared:** 20 normal vs 17 labelled CIN3. The 6 cancers are reported as descriptive medians only, with no test.
+2. **DACH1 value:** mean beta of the same 8 annotation-selected promoter probes used in Stage 1 (all 8, no selection). Per-probe results are descriptive context.
+3. **Test:** two-sided Mann-Whitney U (betas are bounded and often non-normal). Report the median difference, AUC (U / (n1*n2)), Cohen's d, and the minimum detectable d at 80% power recomputed for 20 vs 17.
+4. **Criterion fixed in advance:** "CIN3 difference detected" = two-sided p < 0.05 AND higher methylation in CIN3 than normal. Otherwise "no difference detected". The spec's AUC 0.75 / d 0.95 "minimum useful" reference is reported alongside but is not a pass criterion.
+5. **HPV confound:** normals are all HPV negative and CIN3 all HPV positive, so a difference cannot be attributed to lesion grade rather than HPV infection. Any write-up must state this.
+6. **Licensing (conservative):** raw GSE46306 files are stored outside the repo (`C:\Dev\geo_raw\GSE46306_dl\`). Only derived group-level summaries are committed, never per-sample betas. Cite Farkas et al. 2013 and accession GSE46306.
