@@ -213,6 +213,8 @@ def build_cohort():
     unmatched = merged[merged["stage_collapsed"].isna()]
     unmatched[["sample_id", "patient_id"]].to_csv(
         PREREG["unmatched_csv"], index=False, lineterminator="\n")  # guard 4: write them out
+    pur = pd.read_csv(PREREG["purity_csv"], index_col=0)
+    merged["purity"] = merged["sample_id"].map(pur["purity"])
     matched = merged[merged["stage_collapsed"].notna()].copy()
     if len(matched) < PREREG["min_matched"]:
         raise StageError(f"only {len(matched)} of {len(mol)} samples matched a stage "
@@ -224,14 +226,11 @@ def build_cohort():
     if n_I < PREREG["min_stage_I_matched"]:
         raise StageError(f"stage I matched count {n_I} < {PREREG['min_stage_I_matched']}")
 
-    # Purity (informational here; used in Step C). Index column is unnamed.
-    pur = pd.read_csv(PREREG["purity_csv"], index_col=0)
-    matched["purity"] = matched["sample_id"].map(pur["purity"])
-    return matched, unmatched
+    return matched, unmatched, merged
 
 
 def step_b() -> None:
-    matched, unmatched = build_cohort()
+    matched, unmatched, _ = build_cohort()
     print(f"Input rows: {PREREG['n_input_rows_expected']}  (253 distinct patients, all primary tumour '01')")
     print(f"Matched to a stage: {len(matched)}   unmatched: {len(unmatched)}")
     print(f"Unmatched IDs written to {PREREG['unmatched_csv'].relative_to(REPO)}:")
@@ -246,13 +245,186 @@ def step_b() -> None:
     print("\nStep B OK: all join guards passed. No statistics computed.")
 
 
+# ---------------------------------------------------------------------------
+# Step C: statistics
+# ---------------------------------------------------------------------------
+POOLED_PUBLISHED = {  # spec "pooled full-cohort values" (reference only)
+    "CADM1": (-0.249, 6.4e-05), "ESR1": (-0.248, 6.6e-05),
+    "SLIT2": (-0.263, 2.4e-05), "EDNRB": (-0.157, 1.2e-02),
+}
+PURITY_K = 1  # one control variable (ABSOLUTE purity)
+POWER_TARGET = 0.80  # for the minimum-detectable-rho column only
+RESULT_COLS = [
+    "stratum", "target", "n", "rho", "p_raw", "p_bh", "rho_purity_adj", "n_purity",
+    "p_purity", "min_detectable_rho", "power_at_observed", "underpowered",
+    "exploratory", "verdict",
+    # extra columns (labelled; spec lists the first 14)
+    "p_purity_bh", "n_purity_dropped", "df_purity", "power_at_alpha_0.0167_bonferroni_planning",
+    "purity_n_dropped_note",
+]
+
+
+def bh_adjust(pvals):
+    """Benjamini-Hochberg adjusted p-values (monotone), same order as input."""
+    import numpy as np
+
+    p = np.asarray(pvals, dtype=float)
+    m = len(p)
+    order = np.argsort(p)
+    ranked = p[order] * m / (np.arange(m) + 1)
+    ranked = np.minimum.accumulate(ranked[::-1])[::-1]
+    out = np.empty(m)
+    out[order] = np.minimum(ranked, 1.0)
+    return out.tolist()
+
+
+def spearman(x, y):
+    from scipy.stats import spearmanr
+
+    res = spearmanr(x, y)
+    return float(res.statistic), float(res.pvalue)
+
+
+def partial_spearman(x, y, z):
+    """Partial Spearman of x,y controlling for z (k=1), with correct inference.
+
+    Rank-transform all three, regress ranked x and ranked y on ranked z, correlate
+    the residuals, and test with df = n - 2 - k. scipy's pearsonr p-value on the
+    residuals assumes df = n - 2 and is anti-conservative here, so it is NOT used.
+    """
+    import numpy as np
+    from scipy.stats import rankdata, t as tdist
+
+    n = len(x)
+    rx, ry, rz = rankdata(x), rankdata(y), rankdata(z)
+    A = np.column_stack([np.ones(n), rz])
+    ex = rx - A @ np.linalg.lstsq(A, rx, rcond=None)[0]
+    ey = ry - A @ np.linalg.lstsq(A, ry, rcond=None)[0]
+    r = float(np.corrcoef(ex, ey)[0, 1])
+    df = n - 2 - PURITY_K
+    assert df == n - 3, f"partial-correlation df must be n-2-k; got {df} for n={n}"
+    t = r * (df / (1.0 - r * r)) ** 0.5
+    p = float(2.0 * tdist.sf(abs(t), df))
+    return r, p, df
+
+
+def power_and_mdr(rho, n, alpha, k=0):
+    """Fisher-z approximation. Returns (power at |rho|, min detectable |rho| at 80% power)."""
+    import numpy as np
+    from scipy.stats import norm
+
+    if n - 3 - k <= 0:
+        return float("nan"), float("nan")
+    se = (n - 3 - k) ** 0.5
+    za = norm.ppf(1 - alpha / 2)
+    power = float(norm.cdf(abs(np.arctanh(rho)) * se - za))
+    mdr = float(np.tanh((za + norm.ppf(POWER_TARGET)) / se))
+    return power, mdr
+
+
+def _fmt(v):
+    return "" if v is None else (f"{v:.10g}" if isinstance(v, float) else str(v))
+
+
+def analyse(matched, merged_all):
+    """Compute every row of the results table. Deterministic; no randomness."""
+    import numpy as np
+
+    primary = PREREG["primary_targets"]
+    exploratory = PREREG["exploratory_targets"]
+    pooled_rho = {}
+    for t in primary + exploratory:
+        pooled_rho[t], _ = spearman(merged_all["DACH1_expr"], merged_all[f"{t}_meth"])
+
+    strata = [("I", matched[matched["stage_collapsed"] == "I"]),
+              ("II", matched[matched["stage_collapsed"] == "II"]),
+              ("III", matched[matched["stage_collapsed"] == "III"]),
+              ("IV", matched[matched["stage_collapsed"] == "IV"]),
+              ("pooled_all_253", merged_all)]
+    rows = []
+    for name, df in strata:
+        under = len(df) < PREREG["min_stratum_n"]
+        reference = name == "pooled_all_253"
+        stratum_rows = []
+        for t in primary + exploratory:
+            col = f"{t}_meth"
+            rho, p = spearman(df["DACH1_expr"], df[col])
+            sub = df.dropna(subset=["purity"])
+            prho, pp, pdf = partial_spearman(sub["DACH1_expr"].to_numpy(),
+                                             sub[col].to_numpy(), sub["purity"].to_numpy())
+            pw, _ = power_and_mdr(pooled_rho[t], len(df), PREREG["alpha"])
+            pw_b, _ = power_and_mdr(pooled_rho[t], len(df), PREREG["bonferroni_planning_alpha"])
+            _, mdr = power_and_mdr(pooled_rho[t], len(df), PREREG["alpha"])
+            stratum_rows.append({
+                "stratum": name, "target": t, "n": len(df), "rho": rho, "p_raw": p,
+                "p_bh": None, "rho_purity_adj": prho, "n_purity": len(sub), "p_purity": pp,
+                "min_detectable_rho": mdr, "power_at_observed": pw,
+                "underpowered": bool(under), "exploratory": t in exploratory,
+                "verdict": "not_interpreted", "p_purity_bh": None,
+                "n_purity_dropped": len(df) - len(sub), "df_purity": pdf,
+                "power_at_alpha_0.0167_bonferroni_planning": pw_b,
+                "purity_n_dropped_note": "",
+            })
+        # Two independent BH families (primary targets only; EDNRB outside both).
+        prim = [r for r in stratum_rows if not r["exploratory"]]
+        for r, adj in zip(prim, bh_adjust([r["p_raw"] for r in prim])):
+            r["p_bh"] = adj
+        for r, adj in zip(prim, bh_adjust([r["p_purity"] for r in prim])):
+            r["p_purity_bh"] = adj
+        # Verdict: only strata with n >= min_stratum_n get one; reference rows never do.
+        if not under and not reference:
+            for r in prim:
+                unadj = r["rho"] < 0 and r["p_bh"] < PREREG["alpha"]
+                adj = r["rho_purity_adj"] < 0 and r["p_purity_bh"] < PREREG["alpha"]
+                r["verdict"] = "pass" if (unadj and adj) else "fail"
+        rows.extend(stratum_rows)
+    return rows, pooled_rho
+
+
+def step_c() -> None:
+    matched, _, merged_all = build_cohort()
+    rows, pooled_rho = analyse(matched, merged_all)
+
+    out = REPO / "revision_checks" / "stage_stratified_results.csv"
+    with out.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(",".join(RESULT_COLS) + "\n")
+        for r in rows:
+            f.write(",".join(_fmt(r[c]) for c in RESULT_COLS) + "\n")
+
+    print("Partial-Spearman df used = n - 2 - 1 per row (asserted); BH: unadjusted and "
+          "purity-adjusted are two separate families of 3; EDNRB outside both.\n")
+    print(f"{'stratum':15}{'target':7}{'n':>4}{'rho':>8}{'p_raw':>10}{'p_bh':>9}"
+          f"{'rho_adj':>9}{'n_pur':>6}{'p_adj_bh':>10}  {'pw.05':>6}{'pw.0167':>8}  verdict")
+    for r in rows:
+        flag = "  [exploratory]" if r["exploratory"] else ""
+        flag += "  [underpowered]" if r["underpowered"] else ""
+        bh = "" if r["p_bh"] is None else f"{r['p_bh']:.4g}"
+        pbh = "" if r["p_purity_bh"] is None else f"{r['p_purity_bh']:.4g}"
+        print(f"{r['stratum']:15}{r['target']:7}{r['n']:>4}{r['rho']:>8.3f}{r['p_raw']:>10.3g}"
+              f"{bh:>9}{r['rho_purity_adj']:>9.3f}{r['n_purity']:>6}{pbh:>10}  "
+              f"{r['power_at_observed']:>6.2f}{r['power_at_alpha_0.0167_bonferroni_planning']:>8.2f}  "
+              f"{r['verdict']}{flag}")
+
+    print("\nPooled reference (all 253) vs published:")
+    for r in rows:
+        if r["stratum"] == "pooled_all_253":
+            pr, pp = POOLED_PUBLISHED[r["target"]]
+            print(f"  {r['target']:6} rho {r['rho']:.3f} (published {pr})  "
+                  f"p {r['p_raw']:.2g} (published {pp:.2g})")
+    print("\nNote: no early-vs-late difference test is computed, by design (see module "
+          "docstring).")
+    print(f"Wrote {out.relative_to(REPO)}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--step", required=True, choices=["A", "B"])
+    ap.add_argument("--step", required=True, choices=["A", "B", "C"])
     args = ap.parse_args()
     try:
         if args.step == "A":
             step_a()
+        elif args.step == "C":
+            step_c()
         elif args.step == "B":
             step_b()
     except StageError as e:
