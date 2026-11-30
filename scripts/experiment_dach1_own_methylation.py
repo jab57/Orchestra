@@ -260,9 +260,121 @@ def stage3():
     print(f"Wrote {path.relative_to(REPO)}")
 
 
+def stage4():
+    """Step 4: CIN go/no-go on GSE46306 (rules fixed in docs/stage_analysis_spec.md first).
+
+    20 normal vs 17 labelled CIN3; the 1 unlabelled sample is excluded and named; the 6
+    cancers are descriptive only. Two-sided Mann-Whitney on the mean beta of the same 8
+    annotation-selected promoter probes. "Difference detected" = p < 0.05 AND higher in CIN3.
+    Normals are HPV-negative and CIN3 HPV-positive: a difference cannot be attributed to
+    lesion grade vs HPV infection. Raw GEO data stays outside the repo; only group-level
+    summaries are written.
+    """
+    import gzip
+
+    import numpy as np
+    import pandas as pd
+    from scipy import stats
+    from scipy.optimize import brentq
+    from experiment_stage_stratified_dach1 import bh_adjust
+
+    path = Path(r"C:\Dev\geo_raw\GSE46306_dl\GSE46306_series_matrix.txt.gz")
+    probes = pd.read_csv(PREREG["annot_csv"])["probe_id"].tolist()
+    meta, vals, header = {}, {}, None
+    with gzip.open(path, "rt", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if line.startswith("!series_matrix_table_begin"):
+                break
+            if line.startswith("!Sample_"):
+                k, _, rest = line.rstrip("\n").partition("\t")
+                meta.setdefault(k, []).append([x.strip('"') for x in rest.split("\t")])
+        header = [x.strip('"') for x in f.readline().rstrip("\n").split("\t")]
+        wanted = set(probes)
+        for line in f:
+            pid, _, rest = line.partition("\t")
+            pid = pid.strip('"')
+            if pid in wanted:
+                vals[pid] = [float(x) if x not in ("", "NA", "null") else np.nan
+                             for x in rest.rstrip("\n").split("\t")]
+            if len(vals) == len(wanted):
+                break
+    gsm = meta["!Sample_geo_accession"][0]
+    if header[1:] != gsm:
+        raise ProbeError("series-matrix column order differs from the sample metadata order")
+    missing = wanted - set(vals)
+    if missing:
+        raise ProbeError(f"promoter probes absent from GSE46306: {sorted(missing)}")
+    disease = next(v for v in meta["!Sample_characteristics_ch1"]
+                   if any("disease status" in x for x in v))
+    lab = {"disease status: normal": "normal", "disease status: cin3": "cin3",
+           "disease status: cancer": "cancer"}
+    group = pd.Series([lab.get(d, "unlabelled") for d in disease], index=gsm)
+    counts = group.value_counts().to_dict()
+    expected = {"normal": 20, "cin3": 17, "cancer": 6, "unlabelled": 1}
+    if counts != expected:
+        raise ProbeError(f"group counts {counts} differ from the recorded {expected}")
+    mat = pd.DataFrame(vals, index=gsm)[probes]
+    if not ((mat.stack() >= 0) & (mat.stack() <= 1)).all():
+        raise ProbeError("beta values outside [0, 1]")
+    mean_beta = mat.mean(axis=1, skipna=True)
+    excluded = group[group == "unlabelled"].index.tolist()
+
+    def compare(x, y):  # x = normal, y = CIN3
+        u, p = stats.mannwhitneyu(x, y, alternative="two-sided")
+        auc_cin3_higher = 1.0 - u / (len(x) * len(y))  # P(CIN3 > normal)
+        sp = (((len(x) - 1) * x.var(ddof=1) + (len(y) - 1) * y.var(ddof=1))
+              / (len(x) + len(y) - 2)) ** 0.5
+        d = (y.mean() - x.mean()) / sp
+        return float(np.median(y) - np.median(x)), float(auc_cin3_higher), float(d), float(p)
+
+    nrm, cin = group == "normal", group == "cin3"
+    med_diff, auc, d, p = compare(mean_beta[nrm].to_numpy(), mean_beta[cin].to_numpy())
+    detected = bool(p < 0.05 and med_diff > 0 and np.mean(mean_beta[cin]) > np.mean(mean_beta[nrm]))
+
+    def power(dd, n1, n2):  # two-sided t test, noncentral t
+        df = n1 + n2 - 2
+        ncp = dd * (n1 * n2 / (n1 + n2)) ** 0.5
+        tc = stats.t.ppf(0.975, df)
+        return float(1 - stats.nct.cdf(tc, df, ncp) + stats.nct.cdf(-tc, df, ncp))
+
+    mdd = float(brentq(lambda x: power(x, 20, 17) - 0.8, 0.1, 2.0))
+    rows = [{"unit": "mean_of_8_probes", "median_normal": float(mean_beta[nrm].median()),
+             "median_cin3": float(mean_beta[cin].median()),
+             "median_cancer": float(mean_beta[group == "cancer"].median()),
+             "median_diff_cin3_minus_normal": med_diff, "auc_cin3_higher": auc,
+             "cohens_d": d, "p_raw": p, "p_bh": p}]
+    per = []
+    for pid in probes:
+        x, y = mat.loc[nrm, pid].dropna().to_numpy(), mat.loc[cin, pid].dropna().to_numpy()
+        md, a, dd, pp = compare(x, y)
+        per.append({"unit": pid, "median_normal": float(np.median(x)),
+                    "median_cin3": float(np.median(y)),
+                    "median_cancer": float(mat.loc[group == "cancer", pid].median()),
+                    "median_diff_cin3_minus_normal": md, "auc_cin3_higher": a,
+                    "cohens_d": dd, "p_raw": pp})
+    for r, adj in zip(per, bh_adjust([r["p_raw"] for r in per])):
+        r["p_bh"] = adj
+    out = pd.DataFrame(rows + per)
+    path_out = REPO / "revision_checks" / "dach1_cin3_comparison.csv"
+    path_out.write_text(out.to_csv(index=False, float_format="%.6g", lineterminator="\n"),
+                        encoding="utf-8", newline="\n")
+    print(f"Header: git describe = {git_describe()}; seed {PREREG['seed']} (reserved, "
+          "nothing stochastic). Source: GEO GSE46306 (Farkas et al. 2013), HM450; raw files "
+          "kept outside the repo, only group-level summaries written.")
+    print(f"Groups used: normal {int(nrm.sum())} vs CIN3 {int(cin.sum())}; cancer "
+          f"{int((group == 'cancer').sum())} descriptive only; excluded unlabelled: {excluded}")
+    print(f"Minimum detectable Cohen's d at 80% power, 20 vs 17: {mdd:.2f}")
+    print(out.to_string(index=False, float_format=lambda v: f"{v:.3g}"))
+    print(f"\nCRITERION (fixed in advance): p < 0.05 and higher in CIN3 -> "
+          f"{'CIN3 DIFFERENCE DETECTED' if detected else 'NO DIFFERENCE DETECTED'}")
+    print("Confound: normals are all HPV-negative and CIN3 all HPV-positive, so any "
+          "difference cannot be attributed to lesion grade rather than HPV infection.")
+    print(f"Wrote {path_out.relative_to(REPO)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["1", "2", "3"])
+    ap.add_argument("--stage", required=True, choices=["1", "2", "3", "4"])
     args = ap.parse_args()
     try:
         if args.stage == "1":
@@ -271,6 +383,8 @@ def main():
             stage2()
         elif args.stage == "3":
             stage3()
+        elif args.stage == "4":
+            stage4()
     except ProbeError as e:
         print(f"\nHARD FAILURE: {e}", file=sys.stderr)
         return 2
