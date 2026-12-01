@@ -2766,7 +2766,7 @@ class OrchestraWorkflow:
         if network_ctx:
             lines.append("")
             lines.append("### RegNetAgents Network Context")
-            lines.append(str(network_ctx)[:600])
+            lines.extend(self._format_network_context(network_ctx))
 
         discordance_flags = synthesis.get("discordance_flags", [])
         if discordance_flags:
@@ -2847,7 +2847,7 @@ class OrchestraWorkflow:
         if network_ctx:
             lines.append("")
             lines.append("### RegNetAgents Network Context")
-            lines.append(str(network_ctx)[:600])
+            lines.extend(self._format_network_context(network_ctx))
 
         discordance_flags = synthesis.get("discordance_flags", [])
         if discordance_flags:
@@ -3700,6 +3700,44 @@ class OrchestraWorkflow:
     # ------------------------------------------------------------------
     # LLM synthesis
     # ------------------------------------------------------------------
+
+    @staticmethod
+    def _format_network_context(ctx) -> list[str]:
+        """Readable lines for the RegNetAgents network-context block.
+
+        Previously the report printed ``str(ctx)[:600]``, i.e. a raw Python dict cut off mid-sentence.
+        Anything that is not a dict falls back to that old behaviour.
+        """
+        if not isinstance(ctx, dict):
+            return [str(ctx)[:600]]
+        lines: list[str] = []
+        info = ctx.get("gene_info") if isinstance(ctx.get("gene_info"), dict) else {}
+        name = info.get("gene_name") or ctx.get("gene")
+        head = [str(v) for v in (name, ctx.get("ensembl_id"), ctx.get("cell_type")) if v]
+        if head:
+            lines.append("- " + " | ".join(head))
+        function = info.get("function")
+        if function:
+            text = " ".join(str(function).split())
+            if len(text) > 300:
+                cut = text[:300].rsplit(" ", 1)[0]
+                text = cut.rstrip(".,;:") + "..."
+            lines.append(f"- Function: {text}")
+        shown = {"gene", "ensembl_id", "cell_type", "gene_info"}
+        extra = 0
+        for key, value in ctx.items():
+            if key in shown or extra >= 8:
+                continue
+            if isinstance(value, (int, float)) or (isinstance(value, str) and len(value) <= 80):
+                lines.append(f"- {key}: {value}")
+            elif isinstance(value, (list, tuple, set)):
+                lines.append(f"- {key}: {len(value)} items")
+            elif isinstance(value, dict):
+                lines.append(f"- {key}: {len(value)} fields")
+            else:
+                continue
+            extra += 1
+        return lines or [str(ctx)[:600]]
 
     def _format_data_gaps(self, synthesis: dict) -> list[str]:
         """Return a Data Gaps section for any missing or failed evidence sources.
