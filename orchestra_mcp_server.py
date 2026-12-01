@@ -745,6 +745,7 @@ async def main():
                 except Exception:
                     workflow._persistent_ready.set()  # unblock waiters even on failure
 
+            workflow._persistent_expected = True  # run_analysis() may answer "warming up" until ready
             init_task = asyncio.create_task(_init_persistent())
             try:
                 await app.run(read_stream, write_stream, app.create_initialization_options())

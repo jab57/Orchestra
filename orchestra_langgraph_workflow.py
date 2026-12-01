@@ -163,6 +163,10 @@ class OrchestraWorkflow:
         # Event set when persistent connections are ready — callers wait on this
         # instead of spawning a second subprocess during cold start
         self._persistent_ready: asyncio.Event = asyncio.Event()
+        # True only when a host (the MCP server) has announced that it is opening persistent
+        # connections in the background. Only then may run_analysis() answer "warming up";
+        # direct Python callers leave this False and simply use per-call connections.
+        self._persistent_expected: bool = False
 
         # Optional LLM synthesis — disabled by default
         self.use_llm = os.getenv("USE_LLM_SYNTHESIS", "false").lower() == "true"
@@ -4111,7 +4115,7 @@ class OrchestraWorkflow:
                 # Persistent connections not ready yet (cold start: RegNetAgents loads ~90s).
                 # Waiting here would push total time past Claude Desktop's ~120s timeout.
                 # Fail fast with a clear retry message; the background task keeps loading.
-                if not self._persistent_ready.is_set():
+                if self._persistent_expected and not self._persistent_ready.is_set():
                     result = {
                         **initial_state,
                         "final_report": (
@@ -4120,7 +4124,9 @@ class OrchestraWorkflow:
                         ),
                     }
                 else:
-                    # Event set but connections None — _init_persistent failed. Fall back to per-call.
+                    # Either no host expects persistent connections (direct Python use), or the
+                    # event is set but connections are None (_init_persistent failed).
+                    # Both fall back to per-call connections.
                     async with make_cascade_client() as cascade, make_regnetagents_client() as regnetagents:
                         self._cascade = cascade
                         self._regnetagents = regnetagents

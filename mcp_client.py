@@ -30,6 +30,15 @@ TIMEOUT_MASTER_REGULATORS = 300.0     # find_master_regulators — Fisher's exac
 TIMEOUT_SERVER_WARMUP = 120.0         # warm-up query to absorb server cold-start (~60-90s lazy load)
 TIMEOUT_DEFAULT = 30.0
 
+# Extra seconds added to the timeout of calls made before a freshly started child server has
+# answered anything. RegNetAgents loads its network data lazily on the first call (~60-90s), so
+# a per-call (non-persistent) run would otherwise hit the 60s tool timeout on that first call and
+# return a partial, single-server result. Override with ORCHESTRA_COLD_START_GRACE (seconds, 0 disables).
+try:
+    COLD_START_GRACE = max(0.0, float(os.getenv("ORCHESTRA_COLD_START_GRACE", "180")))
+except ValueError:
+    COLD_START_GRACE = 180.0
+
 
 class MCPToolError(Exception):
     """Raised when a child server tool call returns isError=True."""
@@ -60,8 +69,10 @@ class MCPClient:
         )
         self._exit_stack: AsyncExitStack | None = None
         self._session: ClientSession | None = None
+        self._warm = False  # True once the child server has completed one call
 
     async def __aenter__(self) -> "MCPClient":
+        self._warm = False
         self._exit_stack = AsyncExitStack()
         await self._exit_stack.__aenter__()
         read, write = await self._exit_stack.enter_async_context(stdio_client(self._params))
@@ -100,11 +111,15 @@ class MCPClient:
                 f"MCPClient '{self.server_name}' not connected — use 'async with'"
             )
 
+        if not self._warm:
+            timeout_seconds += COLD_START_GRACE
+
         result = await self._session.call_tool(
             name,
             arguments,
             read_timeout_seconds=timedelta(seconds=timeout_seconds),
         )
+        self._warm = True  # the server answered, so it is loaded (an error reply counts too)
 
         if result.isError:
             raise MCPToolError(
