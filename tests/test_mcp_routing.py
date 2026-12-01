@@ -155,3 +155,23 @@ class TestRoutingDecisionEffectorAnalysis:
         for role in ("master_regulator", "transcription_factor", "minor_regulator", "effector", "isolated", None):
             decision = wf._routing_decision({"analysis_type": "effector_analysis", "gene_role": role})
             assert decision == "effector_path", f"role={role} -> {decision}"
+
+
+@pytest.mark.asyncio
+async def test_pipeline_tools_name_their_pipeline_in_description():
+    """MCP-only assistants cannot see CLAUDE.md, so each pipeline tool says which pipeline it is."""
+    expected = {
+        "causal_chain_analysis": "[Pipeline 3]",
+        "validate_therapeutic_targets": "[Pipeline 4]",
+        "analyze_gene_signature": "[Pipelines 1b and 5]",
+        "compare_cell_contexts": "[Pipeline 6]",
+        "novelty_assessment": "[Pipeline 7]",
+        "novelty_assessment_batch": "[Pipeline 7]",
+        "compare_network_contexts": "[Pipelines 2 and 8]",
+        "compare_tumor_networks": "[Pipeline 9]",
+        "fetch_tcga_methylation_correlation": "[Pipeline 10]",
+    }
+    tools = {t.name: t.description for t in await orchestra_mcp_server.list_tools()}
+    for name, tag in expected.items():
+        assert tools[name].startswith(tag), name
+    assert "causes demethylation" in tools["fetch_tcga_methylation_correlation"]

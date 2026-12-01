@@ -39,7 +39,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="causal_chain_analysis",
             description=(
-                "Full causal chain analysis: classifies gene, runs perturbation "
+                "[Pipeline 3] Full causal chain analysis: classifies gene, runs perturbation "
                 "simulation (CASCADE) and regulatory network analysis (RegNetAgents) "
                 "in parallel, synthesizes results into an integrated causal report."
             ),
@@ -68,7 +68,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="validate_therapeutic_targets",
             description=(
-                "Rank upstream regulators by PageRank (RegNetAgents) then validate "
+                "[Pipeline 4] Rank upstream regulators by PageRank (RegNetAgents) then validate "
                 "top candidates via perturbation simulation and LINCS experimental "
                 "knockdown data (CASCADE)."
             ),
@@ -108,7 +108,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="analyze_gene_signature",
             description=(
-                "Identify which transcription factors are most likely driving a gene "
+                "[Pipelines 1b and 5] Identify which transcription factors are most likely driving a gene "
                 "signature (e.g. a list of differentially expressed genes). "
                 "Uses RegNetAgents Fisher enrichment to rank TFs by regulon overlap with "
                 "the input gene set, then validates top candidates via CASCADE perturbation "
@@ -147,7 +147,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="compare_cell_contexts",
             description=(
-                "Compare a gene's regulatory evidence across multiple cell types. "
+                "[Pipeline 6] Compare a gene's regulatory evidence across multiple cell types. "
                 "Runs RegNetAgents network analysis and CASCADE perturbation analysis "
                 "for each cell type in parallel, then produces a 7-source evidence heatmap "
                 "showing which findings are conserved across cell types vs. cell-type-specific. "
@@ -179,7 +179,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="novelty_assessment",
             description=(
-                "Query PubMed for a gene (or gene pair) in a cancer context and return "
+                "[Pipeline 7] Query PubMed for a gene (or gene pair) in a cancer context and return "
                 "a structured novelty verdict: established (>20 papers), emerging (5–20), "
                 "or novel (<5). Reports total hit count split into experimental vs. computational "
                 "papers, and the most recent publication year. Use this to gauge how well-characterized "
@@ -207,7 +207,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="compare_network_contexts",
             description=(
-                "Compare a gene's regulatory wiring between population-averaged (GREmLN ARACNe) "
+                "[Pipelines 2 and 8] Compare a gene's regulatory wiring between population-averaged (GREmLN ARACNe) "
                 "and tumor-state (TCGA ARACNe) networks, then validate conserved regulators via "
                 "CASCADE experimental data (LINCS, DepMap, super-enhancers, DoRothEA). "
                 "Returns three regulator tiers: conserved + CASCADE-validated (highest confidence "
@@ -272,7 +272,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="novelty_assessment_batch",
             description=(
-                "Run PubMed novelty assessment for a list of genes in a single atomic call. "
+                "[Pipeline 7] Run PubMed novelty assessment for a list of genes in a single atomic call. "
                 "Returns a summary table (verdict, hit counts, experimental vs. computational "
                 "breakdown, most-recent-year) for every gene. "
                 "Use this instead of calling novelty_assessment repeatedly when assessing "
@@ -331,7 +331,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="compare_tumor_networks",
             description=(
-                "Tumor-vs-tumor cross-cancer convergence analysis: compare a gene's TCGA tumor "
+                "[Pipeline 9] Tumor-vs-tumor cross-cancer convergence analysis: compare a gene's TCGA tumor "
                 "regulatory network across 2–4 cancer types directly against each other "
                 "(not against GREmLN normal). Returns pairwise regulator overlap, convergent "
                 "core regulators (present in ALL tested cancer types), cancer-type-specific "
@@ -341,7 +341,7 @@ async def list_tools() -> list[Tool]:
                 "rewiring stats for each cancer type as context. "
                 "Use Pipeline 9 when the question is whether a gene's rewiring is shared "
                 "between specific cancer types (tumor-vs-tumor). Use compare_network_contexts "
-                "(Pipeline 8) when the question is how much rewiring occurred vs. normal in "
+                "(Pipeline 8) when the question is how much rewiring occurred vs. the population-average baseline in "
                 "each type separately. These pipelines answer different questions — do not "
                 "conflate them."
             ),
@@ -379,12 +379,14 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="fetch_tcga_methylation_correlation",
             description=(
-                "Compute Spearman correlation between a regulator's RNA-seq expression and "
+                "[Pipeline 10] Compute Spearman correlation between a regulator's RNA-seq expression and "
                 "target gene promoter methylation beta values across a TCGA tumour cohort "
                 "(via cBioPortal). Use this to test whether a regulator's activity is "
                 "associated with epigenetic silencing of its predicted targets: a negative "
                 "ρ (high expression → low methylation) supports the regulatory hypothesis. "
-                "Returns a per-target table of ρ, p-value, sample count, and direction."
+                "Returns a per-target table of ρ, p-value, sample count, and direction. "
+                "Correlational only: report results as associations in bulk tumour data, never as "
+                "evidence that the regulator causes demethylation or protects promoters."
             ),
             inputSchema={
                 "type": "object",

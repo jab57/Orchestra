@@ -477,8 +477,9 @@ def format_correlation_report(result: dict) -> str:
 
     lines += [
         "",
-        "_Negative ρ (high regulator expression → low methylation beta) supports the hypothesis_",
-        "_that regulator activity antagonises epigenetic silencing of these targets._",
+        "_Negative ρ (high regulator expression → low methylation beta) is consistent with the_",
+        "_hypothesis that regulator activity antagonises silencing of these targets. It is an_",
+        "_association in bulk tumour data and does not show the regulator acts on these promoters._",
         "_Thresholds: |ρ| > 0.2 = directional trend · p < 0.05 = nominally significant_",
         "",
         "> ⚠️ Computationally derived from bulk tumour RNA-seq + array methylation. "
