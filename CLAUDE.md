@@ -290,7 +290,11 @@ Steps — run exactly these tools in this order, nothing else:
 1. Confirm: regulator gene, target genes (typically from a prior Pipeline 2/3/5
    result), and TCGA network code. If not specified, ask before proceeding.
 2. Call `fetch_tcga_methylation_correlation` with regulator, target_genes, tcga_network.
-3. Present the Spearman ρ table. Interpret each result:
+   Leave `histology` unset unless the user chooses one: cesc defaults to squamous and
+   ucec to endometrioid; other cohorts run pooled.
+3. State the histology filter and sample mix the tool reports, then present the Spearman ρ
+   table. If the run was pooled across several histologies, say so and note that a pooled ρ
+   can reflect between-group differences. Interpret each result:
    - Negative ρ (high regulator expression → low methylation beta): supports the
      hypothesis that regulator activity antagonises epigenetic silencing of that target.
    - Positive ρ or |ρ| < 0.2: the methylation-expression relationship is absent or

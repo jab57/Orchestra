@@ -404,6 +404,14 @@ async def list_tools() -> list[Tool]:
                         "enum": ["blca", "brca", "cesc", "coad", "hnsc", "kirc", "lihc", "luad", "lusc", "ov", "paad", "prad", "stad", "ucec"],
                         "description": "TCGA cancer cohort code (e.g. 'cesc' for cervical cancer)",
                     },
+                    "histology": {
+                        "type": "string",
+                        "description": (
+                            "Optional. Exact cBioPortal CANCER_TYPE_DETAILED value to restrict to, or 'all' "
+                            "for no filter. Omit for the cohort default: cesc = squamous, ucec = endometrioid, "
+                            "all other cohorts unfiltered. The output always states the filter and sample mix."
+                        ),
+                    },
                 },
                 "required": ["regulator", "target_genes", "tcga_network"],
             },
@@ -678,6 +686,7 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
         regulator = arguments.get("regulator", "")
         target_genes = arguments.get("target_genes", [])
         tcga_network = arguments.get("tcga_network", "")
+        histology = arguments.get("histology") or None
         _dlog(f"fetch_tcga: regulator={regulator!r} targets={target_genes} network={tcga_network!r}")
         await progress(
             f"[Orchestra] Fetching TCGA methylation-expression correlation: "
@@ -685,7 +694,7 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
         )
         try:
             _dlog("entering _correlation_sync (synchronous)")
-            corr_result = _corr_sync(regulator, target_genes, tcga_network, _dlog)
+            corr_result = _corr_sync(regulator, target_genes, tcga_network, _dlog, histology)
             _dlog(f"done: {corr_result.get('error') or 'ok'}")
         except (TimeoutError, Exception) as _e:
             _dlog(f"EXCEPTION: {_e}")

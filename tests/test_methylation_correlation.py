@@ -235,6 +235,7 @@ class TestCorrelationSync:
         n_samples: int = 20,
         expr_vals: dict | None = None,
         meth_vals: dict | None = None,
+        histology: dict | None = None,
     ):
         """Return a context that patches all HTTP calls for a clean run."""
         samples = [f"S{i}" for i in range(n_samples)]
@@ -254,7 +255,13 @@ class TestCorrelationSync:
         entrez_fos = {"entrezGeneId": 2353, "hugoGeneSymbol": "FOS"}
         entrez_cdkn2a = {"entrezGeneId": 1029, "hugoGeneSymbol": "CDKN2A"}
 
+        hist = histology if histology is not None else {
+            s: "Cervical Squamous Cell Carcinoma" for s in samples}
+
         def _mock_get(url, *args, **kwargs):
+            if "/clinical-data" in url:
+                return _mock_get_response(
+                    [{"sampleId": k, "value": v} for k, v in hist.items()])
             if "/molecular-profiles" in url:
                 return _mock_get_response(profiles)
             if "/studies/" in url and "/samples" in url:
@@ -357,6 +364,9 @@ class TestCorrelationSync:
         entrez_fos = {"entrezGeneId": 2353, "hugoGeneSymbol": "FOS"}
 
         def _mock_get(url, *args, **kwargs):
+            if "/clinical-data" in url:
+                return _mock_get_response(
+                    [{"sampleId": s, "value": "Cervical Squamous Cell Carcinoma"} for s in samples])
             if "/molecular-profiles" in url:
                 return _mock_get_response(profiles)
             if "/studies/" in url:
@@ -433,3 +443,65 @@ class TestFormatCorrelationReport:
         report = format_correlation_report(self._result([]))
         assert "Computationally derived" in report
         assert "validation" in report
+
+
+# ---------------------------------------------------------------------------
+# Histology filter
+# ---------------------------------------------------------------------------
+
+class TestHistologyFilter:
+    _helper = TestCorrelationSync()
+
+    def _run(self, tcga, histology=None, hist_map=None, n=20):
+        g, p = self._helper._setup_mocks(n_samples=n, histology=hist_map)
+        with patch("cbioportal_client.requests.get", side_effect=g),              patch("cbioportal_client.requests.post", side_effect=p):
+            return _correlation_sync("FOS", ["CDKN2A"], tcga, None, histology)
+
+    def _mixed(self, n=20):
+        return {f"S{i}": ("Cervical Squamous Cell Carcinoma" if i < 14 else "Endocervical Adenocarcinoma")
+                for i in range(n)}
+
+    def test_cesc_defaults_to_squamous(self):
+        r = self._run("cesc", hist_map=self._mixed())
+        assert r["histology_filter"] == "Cervical Squamous Cell Carcinoma"
+        assert r["histology_default_applied"] is True
+        assert r["n_total_samples"] == 14
+        assert sum(r["cohort_histology_mix"].values()) == 20
+
+    def test_all_runs_unfiltered_and_reports_mix(self):
+        r = self._run("cesc", histology="all", hist_map=self._mixed())
+        assert r["histology_filter"] is None
+        assert r["n_total_samples"] == 20
+        assert r["histology_mix"] == {"Cervical Squamous Cell Carcinoma": 14,
+                                      "Endocervical Adenocarcinoma": 6}
+
+    def test_explicit_histology_overrides_default(self):
+        r = self._run("cesc", histology="Endocervical Adenocarcinoma", hist_map=self._mixed())
+        assert r["n_total_samples"] == 6
+        assert r["histology_default_applied"] is False
+
+    def test_unknown_histology_errors_with_available_list(self):
+        r = self._run("cesc", histology="Nonexistent", hist_map=self._mixed())
+        assert "error" in r and "Available" in r["error"]
+
+    def test_cohort_without_default_is_unfiltered(self):
+        r = self._run("brca", hist_map=self._mixed())
+        assert r["histology_filter"] is None
+        assert r["n_total_samples"] == 20
+
+    def test_filter_requested_but_attribute_unavailable_errors(self):
+        g, p = self._helper._setup_mocks()
+        def g2(url, *a, **k):
+            if "/clinical-data" in url:
+                raise Exception("down")
+            return g(url, *a, **k)
+        with patch("cbioportal_client.requests.get", side_effect=g2),              patch("cbioportal_client.requests.post", side_effect=p):
+            r = _correlation_sync("FOS", ["CDKN2A"], "cesc")
+        assert "error" in r and "unavailable" in r["error"]
+
+    def test_report_states_filter_and_pooled_mix(self):
+        from cbioportal_client import format_correlation_report
+        filt = format_correlation_report(self._run("cesc", hist_map=self._mixed()))
+        assert "cohort default" in filt and "Cervical Squamous Cell Carcinoma" in filt
+        pooled = format_correlation_report(self._run("cesc", histology="all", hist_map=self._mixed()))
+        assert "none (pooled)" in pooled and "Endocervical Adenocarcinoma: 6" in pooled

@@ -172,6 +172,31 @@ def _get_sample_ids_by_clinical_attr(
     return [r["sampleId"] for r in records if r.get("value") in allowed]
 
 
+# Histology filter applied when the caller does not choose one. Only cohorts whose
+# pooled histologies are different diseases get a default; everything else runs
+# unfiltered, but the sample mix is always reported.
+_DEFAULT_HISTOLOGY: dict[str, str] = {
+    "cesc": "Cervical Squamous Cell Carcinoma",
+    "ucec": "Uterine Endometrioid Carcinoma",
+}
+_HISTOLOGY_ALL = "all"
+
+
+def _get_histology_map(study_id: str) -> dict[str, str] | None:
+    """sampleId -> CANCER_TYPE_DETAILED for a study, or None if unavailable."""
+    try:
+        records = _get(
+            f"/studies/{study_id}/clinical-data",
+            clinicalDataType="SAMPLE",
+            attributeId="CANCER_TYPE_DETAILED",
+            pageSize=10000,
+        )
+    except Exception:
+        return None
+    out = {r["sampleId"]: r["value"] for r in records if r.get("value")}
+    return out or None
+
+
 def _fetch_values(profile_id: str, entrez_id: int, sample_ids: list[str]) -> dict[str, float]:
     """
     Return {sampleId: float_value} for one gene in one molecular profile.
@@ -217,6 +242,7 @@ def _correlation_sync(
     target_genes: list[str],
     tcga_network: str,
     log=None,
+    histology: str | None = None,
 ) -> dict:
     def _log(msg: str) -> None:
         if log:
@@ -254,6 +280,37 @@ def _correlation_sync(
     _log(f"sample_ids count={len(sample_ids)}")
     if not sample_ids:
         return {"error": f"No samples found for {study_id}"}
+
+    # Histology filter: explicit choice > cohort default > no filter. Never fall back
+    # silently: if a filter was requested and cannot be applied, stop with an error.
+    code = tcga_network.lower()
+    requested = histology if histology is not None else _DEFAULT_HISTOLOGY.get(code)
+    if requested is not None and requested.strip().lower() == _HISTOLOGY_ALL:
+        requested = None
+    hist_map = _get_histology_map(study_id)
+    histology_filter = None
+    cohort_mix: dict[str, int] | None = None
+    if hist_map is not None:
+        cohort_mix = {}
+        for sid in sample_ids:
+            h = hist_map.get(sid, "unknown")
+            cohort_mix[h] = cohort_mix.get(h, 0) + 1
+    if requested is not None:
+        if hist_map is None:
+            return {"error": f"Histology filter {requested!r} requested for {study_id} but "
+                             f"CANCER_TYPE_DETAILED is unavailable; pass histology='all' to run unfiltered"}
+        if requested not in (cohort_mix or {}):
+            avail = ", ".join(sorted(cohort_mix or {}))
+            return {"error": f"Histology {requested!r} not found in {study_id}. Available: {avail}"}
+        sample_ids = [sid for sid in sample_ids if hist_map.get(sid) == requested]
+        histology_filter = requested
+    used_mix: dict[str, int] | None = None
+    if hist_map is not None:
+        used_mix = {}
+        for sid in sample_ids:
+            h = hist_map.get(sid, "unknown")
+            used_mix[h] = used_mix.get(h, 0) + 1
+    _log(f"histology_filter={histology_filter!r} n={len(sample_ids)}")
 
     _check("before fetch expression data")
     try:
@@ -339,6 +396,10 @@ def _correlation_sync(
         "rna_profile": rna_profile,
         "methylation_profile": meth_profile,
         "n_total_samples": len(sample_ids),
+        "histology_filter": histology_filter,
+        "histology_default_applied": histology is None and histology_filter is not None,
+        "histology_mix": used_mix,
+        "cohort_histology_mix": cohort_mix,
         "correlations": correlations,
     }
 
@@ -347,13 +408,36 @@ async def methylation_expression_correlation(
     regulator: str,
     target_genes: list[str],
     tcga_network: str,
+    histology: str | None = None,
 ) -> dict:
     """
     Spearman correlation between a regulator's RNA-seq expression and target gene
     methylation beta values across a TCGA cohort. All HTTP calls run in a thread
     so the asyncio event loop is not blocked.
     """
-    return await asyncio.to_thread(_correlation_sync, regulator, target_genes, tcga_network)
+    return await asyncio.to_thread(_correlation_sync, regulator, target_genes, tcga_network, None, histology)
+
+
+def _fmt_mix(mix: dict[str, int]) -> str:
+    return "; ".join(f"{k}: {v}" for k, v in sorted(mix.items(), key=lambda kv: -kv[1]))
+
+
+def _histology_lines(result: dict) -> list[str]:
+    flt = result.get("histology_filter")
+    mix = result.get("histology_mix")
+    cohort_mix = result.get("cohort_histology_mix")
+    if flt:
+        origin = "cohort default" if result.get("histology_default_applied") else "requested"
+        lines = [f"**Histology filter ({origin}):** {flt}  |  n = {result['n_total_samples']} of "
+                 f"{sum((cohort_mix or {}).values()) or '?'} cohort samples "
+                 f"(pass histology='all' to run unfiltered)"]
+        return lines
+    if mix and len(mix) > 1:
+        return [f"**Histology filter:** none (pooled)  |  sample mix: {_fmt_mix(mix)}",
+                "_Pooled histologies can inflate or create correlations through between-group differences._"]
+    if mix:
+        return [f"**Histology:** {_fmt_mix(mix)}"]
+    return ["**Histology:** unavailable for this study"]
 
 
 def format_correlation_report(result: dict) -> str:
@@ -372,7 +456,10 @@ def format_correlation_report(result: dict) -> str:
         f"## TCGA Methylation-Expression Correlation",
         f"**Regulator:** {regulator} (RNA-seq expression)  "
         f"**Cohort:** {network}  |  n = {n_samples} samples",
-        f"**Profiles:** `{rna_p}` · `{meth_p}`",
+        f"**Profiles:** `{rna_p}` · `{meth_p}`  |  **Study:** `{result.get('study_id', '')}`",
+    ]
+    lines += _histology_lines(result)
+    lines += [
         "",
         "| Target Gene | n | Spearman ρ | p-value | Direction |",
         "|-------------|---|------------|---------|-----------|",
