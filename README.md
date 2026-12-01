@@ -503,9 +503,9 @@ Orchestra/
 | TF path (`causal_chain_analysis`, TP53) | ~13s warm, ~26s first call | RegNetAgents + CASCADE run in parallel |
 | Effector path (`causal_chain_analysis`, APC) | ~14–16s warm, ~24s first call | PPI lookup + parallel analysis on TF partner |
 | Same query, per-call connections, cold start (direct Python use) | ~40s | Both child servers are spawned and loaded for the call |
-| `validate_therapeutic_targets` | ~60–120s (estimate, not re-measured) | 3 parallel candidate extractions + 3 parallel validations |
+| `validate_therapeutic_targets` (MYC, TP53) | ~48–61s warm, ~68–83s first call | 3 parallel candidate extractions + 3 parallel validations |
 
-Measured 2026-12-01 on one Windows machine with persistent connections (the mode the MCP server uses), 3 runs per gene, epithelial_cell; "warm" is the median of runs 2–3. Times vary with the machine, the state of the child servers' caches, and a local Ollama model if RegNetAgents uses one for narratives. The first call on a freshly started child server gets a one-time timeout grace (default 180s, `ORCHESTRA_COLD_START_GRACE`; set 0 to disable) because RegNetAgents loads its network data lazily.
+Measured 2026-12-01 on one Windows machine with persistent connections (the mode the MCP server uses), 3 runs per gene, epithelial_cell; "warm" is runs 2–3 (the range for `validate_therapeutic_targets`, the median for the causal-chain rows). Times vary with the machine, the state of the child servers' caches, and a local Ollama model if RegNetAgents uses one for narratives. The first call on a freshly started child server gets a one-time timeout grace (default 180s, `ORCHESTRA_COLD_START_GRACE`; set 0 to disable) because RegNetAgents loads its network data lazily.
 
 ### Manual vs. Orchestra
 
