@@ -219,3 +219,49 @@ class TestFactoryFunctions:
     def test_make_regnetagents_client_correct_script(self):
         client = make_regnetagents_client()
         assert "regnetagents_langgraph_mcp_server.py" in client._params.args
+
+
+# ---------------------------------------------------------------------------
+# Child-server location (portable install)
+# ---------------------------------------------------------------------------
+
+class TestChildServerLocation:
+    def test_env_var_script_path_gives_its_folder(self, monkeypatch, tmp_path):
+        from mcp_client import _server_dir
+        script = tmp_path / "cascade_langgraph_mcp_server.py"
+        monkeypatch.setenv("CASCADE_SERVER_PATH", str(script))
+        assert _server_dir("CASCADE_SERVER_PATH", "CASCADE") == str(tmp_path)
+
+    def test_env_var_folder_path_used_as_is(self, monkeypatch, tmp_path):
+        from mcp_client import _server_dir
+        monkeypatch.setenv("CASCADE_SERVER_PATH", str(tmp_path))
+        assert _server_dir("CASCADE_SERVER_PATH", "CASCADE") == str(tmp_path)
+
+    def test_default_is_sibling_of_orchestra_folder(self, monkeypatch):
+        import os
+        from mcp_client import _server_dir, _ORCHESTRA_DIR
+        monkeypatch.delenv("CASCADE_SERVER_PATH", raising=False)
+        assert _server_dir("CASCADE_SERVER_PATH", "CASCADE") == os.path.join(
+            os.path.dirname(_ORCHESTRA_DIR), "CASCADE")
+
+    def test_factory_honours_env_var(self, monkeypatch, tmp_path):
+        monkeypatch.setenv("REGNETAGENTS_SERVER_PATH", str(tmp_path / "regnetagents_langgraph_mcp_server.py"))
+        assert make_regnetagents_client()._params.cwd == str(tmp_path)
+
+    def test_explicit_cwd_wins(self, monkeypatch, tmp_path):
+        monkeypatch.setenv("CASCADE_SERVER_PATH", "/somewhere/else")
+        assert make_cascade_client(cwd=str(tmp_path))._params.cwd == str(tmp_path)
+
+    @pytest.mark.parametrize("rel", [("env", "Scripts", "python.exe"), ("env", "bin", "python"),
+                                      ("venv", "bin", "python"), (".venv", "Scripts", "python.exe")])
+    def test_venv_python_found_in_common_layouts(self, tmp_path, rel):
+        from mcp_client import _venv_python
+        p = tmp_path.joinpath(*rel)
+        p.parent.mkdir(parents=True)
+        p.write_text("")
+        assert _venv_python(str(tmp_path)) == str(p)
+
+    def test_venv_python_falls_back_to_current_interpreter(self, tmp_path):
+        import sys
+        from mcp_client import _venv_python
+        assert _venv_python(str(tmp_path)) == sys.executable

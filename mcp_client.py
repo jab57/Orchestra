@@ -168,10 +168,41 @@ def _extract_text(content: list) -> str:
 # Pre-configured clients for the two child servers
 # ---------------------------------------------------------------------------
 
+_ORCHESTRA_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Load Orchestra's .env (if present) so CASCADE_SERVER_PATH / REGNETAGENTS_SERVER_PATH set there
+# take effect when the server is launched by Claude Desktop. Existing environment wins.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(_ORCHESTRA_DIR, ".env"), override=False)
+except ImportError:
+    pass
+
+
 def _venv_python(server_dir: str) -> str:
-    """Return the venv Python for a child server, falling back to sys.executable."""
-    candidate = os.path.join(server_dir, "env", "Scripts", "python.exe")
-    return candidate if os.path.isfile(candidate) else sys.executable
+    """Return the venv Python for a child server, falling back to sys.executable.
+
+    Looks for env/, venv/ and .venv/ under the server directory, Windows (Scripts) and
+    macOS/Linux (bin) layouts.
+    """
+    for venv in ("env", "venv", ".venv"):
+        for rel in (("Scripts", "python.exe"), ("bin", "python")):
+            candidate = os.path.join(server_dir, venv, *rel)
+            if os.path.isfile(candidate):
+                return candidate
+    return sys.executable
+
+
+def _server_dir(env_var: str, dirname: str) -> str:
+    """Locate a child server's directory.
+
+    Order: the environment variable (path to the server script, or to its folder), then a
+    folder named ``dirname`` next to the Orchestra folder (e.g. ``../CASCADE``).
+    """
+    configured = os.environ.get(env_var, "").strip().strip('"')
+    if configured:
+        return os.path.dirname(configured) if os.path.splitext(configured)[1] else configured
+    return os.path.join(os.path.dirname(_ORCHESTRA_DIR), dirname)
 
 
 def _child_env(extra: dict[str, str] | None = None) -> dict[str, str]:
@@ -191,8 +222,12 @@ def _child_env(extra: dict[str, str] | None = None) -> dict[str, str]:
     return env
 
 
-def make_cascade_client(cwd: str = r"c:\Dev\CASCADE") -> MCPClient:
-    """Returns a pre-configured MCPClient for the CASCADE child server."""
+def make_cascade_client(cwd: str | None = None) -> MCPClient:
+    """Returns a pre-configured MCPClient for the CASCADE child server.
+
+    ``cwd`` defaults to CASCADE_SERVER_PATH, else a ``CASCADE`` folder next to Orchestra.
+    """
+    cwd = cwd or _server_dir("CASCADE_SERVER_PATH", "CASCADE")
     return MCPClient(
         server_name="CASCADE",
         command=_venv_python(cwd),
@@ -202,8 +237,12 @@ def make_cascade_client(cwd: str = r"c:\Dev\CASCADE") -> MCPClient:
     )
 
 
-def make_regnetagents_client(cwd: str = r"c:\Dev\RegNetAgents") -> MCPClient:
-    """Returns a pre-configured MCPClient for the RegNetAgents child server."""
+def make_regnetagents_client(cwd: str | None = None) -> MCPClient:
+    """Returns a pre-configured MCPClient for the RegNetAgents child server.
+
+    ``cwd`` defaults to REGNETAGENTS_SERVER_PATH, else a ``RegNetAgents`` folder next to Orchestra.
+    """
+    cwd = cwd or _server_dir("REGNETAGENTS_SERVER_PATH", "RegNetAgents")
     return MCPClient(
         server_name="RegNetAgents",
         command=_venv_python(cwd),

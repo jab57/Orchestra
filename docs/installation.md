@@ -47,12 +47,7 @@ REGNETAGENTS_SERVER_PATH=C:\Dev\RegNetAgents\regnetagents_langgraph_mcp_server.p
 CASCADE_SERVER_PATH=C:\Dev\CASCADE\cascade_langgraph_mcp_server.py
 ```
 
-The server path variables are informational — Orchestra derives the working directory from them. The actual paths used internally are hardcoded defaults (`c:\Dev\RegNetAgents` and `c:\Dev\CASCADE`). If your installations are in non-default locations, edit `mcp_client.py`:
-
-```python
-def make_cascade_client(cwd: str = r"c:\Dev\CASCADE") -> MCPClient:
-def make_regnetagents_client(cwd: str = r"c:\Dev\RegNetAgents") -> MCPClient:
-```
+If you leave these unset, Orchestra looks for `RegNetAgents` and `CASCADE` folders next to the Orchestra folder. Each may point to the server script or to its folder. They can also go in the `env` block of the Claude Desktop config.
 
 ## Verify Installation
 
@@ -120,8 +115,8 @@ This propagates the bypass to child server subprocesses. Note: only use this on 
 ### Child server not found
 
 If Orchestra cannot start a child server, verify:
-1. The directory exists: `c:\Dev\RegNetAgents` and `c:\Dev\CASCADE`
-2. Each has a virtual environment: `env\Scripts\python.exe` (Windows)
+1. The directories exist next to the Orchestra folder (or at the paths in `REGNETAGENTS_SERVER_PATH` / `CASCADE_SERVER_PATH`)
+2. Each has a virtual environment (`env`, `venv` or `.venv`; `Scripts\python.exe` on Windows, `bin/python` on macOS/Linux)
 3. Each child server runs independently: `python regnetagents_langgraph_mcp_server.py` should start without errors
 
 ### NumPy version conflict

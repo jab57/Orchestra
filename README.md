@@ -275,12 +275,7 @@ c:\Dev\CASCADE\
 
 Orchestra uses each child server's own `env/Scripts/python.exe`, not its own Python. This keeps NumPy and other dependencies isolated across projects.
 
-If your child servers are in non-default locations, edit the factory functions in `mcp_client.py`:
-
-```python
-def make_cascade_client(cwd: str = r"c:\Dev\CASCADE") -> MCPClient:
-def make_regnetagents_client(cwd: str = r"c:\Dev\RegNetAgents") -> MCPClient:
-```
+By default Orchestra looks for `RegNetAgents` and `CASCADE` folders next to the Orchestra folder (for example `../RegNetAgents`). If they are elsewhere, set `REGNETAGENTS_SERVER_PATH` and `CASCADE_SERVER_PATH` (to the server script or its folder) in `.env`, or in the `env` block of your Claude Desktop config. Each child folder may hold its virtual environment as `env`, `venv` or `.venv` (Windows `Scripts` or macOS/Linux `bin` layout); if none is found, Orchestra falls back to its own Python.
 
 ### TCGA Tumor-State Networks (Optional)
 
@@ -296,8 +291,8 @@ Key variables:
 
 | Variable | Default | Description |
 |---|---|---|
-| `REGNETAGENTS_SERVER_PATH` | — | Path to RegNetAgents server script (informational) |
-| `CASCADE_SERVER_PATH` | — | Path to CASCADE server script (informational) |
+| `REGNETAGENTS_SERVER_PATH` | `../RegNetAgents` | Path to the RegNetAgents server script or its folder |
+| `CASCADE_SERVER_PATH` | `../CASCADE` | Path to the CASCADE server script or its folder |
 | `USE_LLM_SYNTHESIS` | `false` | Enable LLM biological narrative in reports |
 | `LLM_PROVIDER` | `ollama` | `ollama` \| `anthropic` |
 | `ORCHESTRA_SSL_NO_VERIFY` | — | Set to `1` on networks with corporate SSL inspection |
