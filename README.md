@@ -302,6 +302,14 @@ Key variables:
 
 ### Verify Installation
 
+First check that Orchestra can find its child servers and data (read-only; downloads nothing):
+
+```bash
+python verify_setup.py
+```
+
+Then run the unit tests:
+
 ```bash
 pytest tests/
 ```
