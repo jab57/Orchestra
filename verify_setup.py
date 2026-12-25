@@ -13,7 +13,12 @@ import os
 import subprocess
 import sys
 
-import mcp_client
+try:
+    import mcp_client
+except ImportError as exc:  # Orchestra's own packages are not installed yet
+    print(f"[FAIL] Orchestra's own packages are missing ({exc}).")
+    print("       -> Activate Orchestra's virtual environment and run: pip install -r requirements.txt")
+    sys.exit(1)
 
 TCGA_CODES = ["blca", "brca", "cesc", "coad", "hnsc", "kirc", "lihc",
               "luad", "lusc", "ov", "paad", "prad", "stad", "ucec"]
