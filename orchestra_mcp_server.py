@@ -116,7 +116,10 @@ async def list_tools() -> list[Tool]:
                 "Returns a ranked driver table with signature coverage % and 7-source "
                 "corroboration score. Optional: supply cancer_contexts to add a "
                 "Cross-Context Novelty Gap table classifying each driver as "
-                "transfer_opportunity, bilateral_novel, or bilateral_established."
+                "transfer_opportunity, bilateral_novel, or bilateral_established. "
+                "Before calling: confirm the gene list with the user, and say which network will be used "
+                "(a named TCGA network, or the GREmLN population-average baseline) and wait one turn for "
+                "confirmation. Run only this tool for the request; suggest follow-ups, do not run them."
             ),
             inputSchema={
                 "type": "object",
@@ -215,7 +218,9 @@ async def list_tools() -> list[Tool]:
                 "and tumor-state-only (emerging in cancer, not present in population-averaged wiring). "
                 "Rewiring classification (low/moderate/high) quantifies how different the tumor "
                 "regulatory program is from population-averaged. "
-                "TCGA cancer types available: blca, brca, cesc, coad, hnsc, kirc, lihc, luad, lusc, ov, paad, prad, stad, ucec."
+                "TCGA cancer types available: blca, brca, cesc, coad, hnsc, kirc, lihc, luad, lusc, ov, paad, prad, stad, ucec. "
+                "Before calling: ask the user for the gene and TCGA network if not given. "
+                "Run only this tool for the request; suggest follow-ups, do not run them."
             ),
             inputSchema={
                 "type": "object",
@@ -429,7 +434,10 @@ async def list_prompts() -> list[Prompt]:
             description=(
                 "Cross-cancer regulatory biomarker discovery: identifies upstream TF drivers "
                 "of a silenced gene panel and finds which drivers are established in one cancer "
-                "context but novel in another. Use this instead of analyzing genes individually."
+                "context but novel in another. Use this instead of analyzing genes individually. "
+                "Compile and show the gene panel first and wait for the user to approve it; state which "
+                "network will be used and wait one turn. Run only analyze_gene_signature, "
+                "then suggest follow-ups without running them."
             ),
             arguments=[
                 PromptArgument(
