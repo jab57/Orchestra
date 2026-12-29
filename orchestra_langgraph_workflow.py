@@ -531,6 +531,10 @@ class OrchestraWorkflow:
                 timeout_seconds=TIMEOUT_PPI,
             )
             state["ppi_interactions"] = ppi
+            if ppi.get("error"):
+                # CASCADE reports a failed STRING lookup (e.g. a blocked connection) as an
+                # error dict, not an exception; keep the real message instead of "no partner".
+                state["errors"]["ppi"] = str(ppi["error"])
             tf_partner = await self._find_tf_partner(ppi.get("interactions", []), cell_type)
             state["tf_partner"] = tf_partner
         except Exception as e:
@@ -2825,12 +2829,21 @@ class OrchestraWorkflow:
             f"**TF partner (via PPI):** {tf_partner}",
             "",
         ]
-        if not regnetagents_available:
-            lines.append("> ⚠️ **RegNetAgents unavailable** — pathway context missing; showing CASCADE-only results.")
+        if not synthesis.get("tf_partner"):
+            # Neither server was asked about a partner, so "unavailable" would be wrong.
+            reason = errors.get("ppi") or f"no TF partner found in the STRING interactions for {gene}"
+            lines.append(f"> ⚠️ **No TF partner identified** — {reason}. Both servers were reachable; "
+                         "no partner analysis was run. If this gene should have partners, check that "
+                         "STRING (string-db.org) is reachable (on networks with SSL inspection set "
+                         "`ORCHESTRA_SSL_NO_VERIFY=1`).")
             lines.append("")
-        if not cascade_available:
-            lines.append("> ⚠️ **CASCADE unavailable** — PPI and perturbation data missing.")
-            lines.append("")
+        else:
+            if not regnetagents_available:
+                lines.append("> ⚠️ **RegNetAgents unavailable** — pathway context missing; showing CASCADE-only results.")
+                lines.append("")
+            if not cascade_available:
+                lines.append("> ⚠️ **CASCADE unavailable** — PPI and perturbation data missing.")
+                lines.append("")
         lines.append("### CASCADE Evidence")
 
         if key_findings:

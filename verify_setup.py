@@ -71,7 +71,7 @@ def main() -> int:
     check_server(
         "CASCADE", cascade, "cascade_langgraph_mcp_server.py", "CASCADE_SERVER_PATH",
         [("GREmLN checkpoint models/model.ckpt", os.path.join("models", "model.ckpt"),
-          "Download it from the GREmLN quickstart (see CASCADE docs/DATA_SOURCES.md).", True),
+          "In the CASCADE folder run: pip install gdown && python scripts/download_model.py (about 120 MB).", True),
          ("population-average baseline networks", os.path.join("data", "networks", "epithelial_cell"),
           "Download the GREmLN networks (see CASCADE docs/DATA_SOURCES.md).", True)])
     check_server(
