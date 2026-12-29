@@ -136,6 +136,18 @@ class OrchestraState(TypedDict):
     final_report: Optional[str]
 
 
+def _findings_text(findings) -> str:
+    """Lower-cased CASCADE key_findings for keyword matching, without failure notices.
+
+    CASCADE >= the cBioPortal fix adds "TCGA primary tumor ... data is unavailable (cBioPortal
+    request failed: ...)" when a lookup fails. That sentence names the source it could not reach,
+    so substring matching on "cbioportal" would score an outage as corroborating evidence.
+    """
+    return "\n".join(
+        str(f) for f in (findings or []) if "data is unavailable" not in str(f)
+    ).lower()
+
+
 class OrchestraWorkflow:
     """
     LangGraph DAG that orchestrates RegNetAgents and CASCADE via MCP protocol calls.
@@ -1754,7 +1766,7 @@ class OrchestraWorkflow:
           CASCADE: LINCS knockdown, DepMap essentiality, super-enhancer, DoRothEA, cBioPortal
         """
         # Gather all text signals: key_findings + reason + explanation + any other string fields
-        text_parts = list(candidate.get("key_findings") or [])
+        text_parts = [f for f in (candidate.get("key_findings") or []) if "data is unavailable" not in str(f)]
         for field in ("reason", "explanation", "notes", "description"):
             val = candidate.get(field)
             if isinstance(val, str):
@@ -2251,7 +2263,7 @@ class OrchestraWorkflow:
             else:
                 ev = (casc.get("evidence_synthesis") or {})
                 key_findings = ev.get("key_findings") or []
-                findings_text = "\n".join(str(f) for f in key_findings).lower()
+                findings_text = _findings_text(key_findings)
                 # LINCS matched precisely (see _score_candidate_evidence) — a bare "lincs"
                 # substring also matches CASCADE's directional-disagreement sentence.
                 has_cascade = (
@@ -2455,7 +2467,7 @@ class OrchestraWorkflow:
             else:
                 ev = (casc.get("evidence_synthesis") or {})
                 findings = ev.get("key_findings") or []
-                findings_text = "\n".join(str(f) for f in findings).lower()
+                findings_text = _findings_text(findings)
                 has_cascade = any(
                     kw in findings_text
                     for kw in ("lincs", "depmap", "super-enhancer", "dorothea", "cbioportal")
@@ -2560,7 +2572,7 @@ class OrchestraWorkflow:
         perturb = perturbation_result or {}
         ev = (perturb.get("evidence_synthesis") or {})
         key_findings = ev.get("key_findings") or []
-        findings_text = "\n".join(str(f) for f in key_findings).lower()
+        findings_text = _findings_text(key_findings)
 
         # See _score_candidate_evidence for why this matches the agreement phrase
         # precisely rather than a bare "lincs" substring.
