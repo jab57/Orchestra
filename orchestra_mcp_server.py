@@ -333,7 +333,7 @@ async def list_tools() -> list[Tool]:
             description=(
                 "[Pipeline 9] Tumor-vs-tumor cross-cancer convergence analysis: compare a gene's TCGA tumor "
                 "regulatory network across 2–4 cancer types directly against each other "
-                "(not against GREmLN normal). Returns pairwise regulator overlap, convergent "
+                "(not against the GREmLN population-average baseline). Returns pairwise regulator overlap, convergent "
                 "core regulators (present in ALL tested cancer types), cancer-type-specific "
                 "divergent regulators, CASCADE validation on convergent core, PubMed pair "
                 "novelty for convergent regulators, and a convergent/divergent/mixed verdict "

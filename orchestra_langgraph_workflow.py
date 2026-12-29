@@ -2673,6 +2673,14 @@ class OrchestraWorkflow:
         return state
 
     def _format_evidence_report(self, synthesis: dict) -> list[str]:
+        lines = self._format_report_body(synthesis)
+        routing = synthesis.get("routing", "effector")
+        # Novelty is a literature count; the tumor-vs-tumor report already carries its own line.
+        if routing not in ("novelty", "tumor_network_comparison"):
+            lines = [*lines, "", "_All findings are computationally derived and require wet-lab validation._"]
+        return lines
+
+    def _format_report_body(self, synthesis: dict) -> list[str]:
         routing = synthesis.get("routing", "effector")
         if routing == "tf":
             return self._format_tf_report(synthesis)
@@ -2995,6 +3003,13 @@ class OrchestraWorkflow:
             footnote += "_"
             lines.append(footnote)
             lines.append("")
+            if not any(float(r.get("p_value_adj", 1.0)) < 0.05 for r in evidence_table):
+                lines.append(
+                    "_No driver reaches p-adj < 0.05 over the full family of regulators tested. "
+                    "Treat the drivers above as ranked candidates for follow-up, not as "
+                    "BH-significant findings._"
+                )
+                lines.append("")
             if not driver_annotation_available:
                 lines.append(
                     "_Driver annotation unavailable for this call — \"unknown\" above means "
@@ -3324,7 +3339,7 @@ class OrchestraWorkflow:
         )
         rewiring_note = {
             "low":      "Stable regulatory program — core upstream wiring is preserved in the tumor context.",
-            "moderate": "Partial rewiring — some regulators shift between normal and tumor contexts.",
+            "moderate": "Partial rewiring — some regulators shift between the population-average baseline and the tumor context.",
             "high":     "Substantial rewiring — tumor-state regulatory program differs markedly from population-averaged.",
         }.get(rewiring, "")
         if rewiring_note:
@@ -3690,7 +3705,7 @@ class OrchestraWorkflow:
 
         # GREmLN baseline
         if include_gremln and gremln_baseline:
-            lines.append("### GREmLN Baseline (each cancer type vs. population-averaged normal)")
+            lines.append("### GREmLN Baseline (each cancer type vs. the population-average baseline network)")
             lines.append("")
             lines.append(
                 "| Cancer type | Rewiring vs GREmLN | Conserved fraction | "
@@ -3711,7 +3726,7 @@ class OrchestraWorkflow:
             lines.append("")
             lines.append(
                 "_GREmLN baseline: each cancer type compared individually to population-averaged "
-                "normal tissue. High GREmLN rewiring + high pairwise tumor-vs-tumor overlap "
+                "the GREmLN population-average baseline network (not a matched-normal control). High GREmLN rewiring + high pairwise tumor-vs-tumor overlap "
                 "indicates convergent oncogenic rewiring rather than baseline variation._"
             )
             lines.append("")
