@@ -7,6 +7,19 @@
 - [CASCADE](https://github.com/jab57/CASCADE) installed and working in its own directory
 - Both child servers must have their own virtual environments (`env/`) with all dependencies installed
 
+## Prepare the child servers first
+
+Install each child server by following its own README, then fetch the data it needs. Orchestra cannot start without the first two items below.
+
+| What | Needed for | Size | How |
+|---|---|---|---|
+| CASCADE install | everything | | `pip install -r requirements.txt` in the CASCADE folder |
+| GREmLN model checkpoint | CASCADE embedding tools (required) | ~120 MB | `python scripts/download_model.py` in the CASCADE folder |
+| DepMap `CRISPRGeneEffect.csv` | `get_depmap_essentiality` and the DepMap evidence source | ~413 MB | manual download, see the CASCADE README (Data Setup) |
+| TCGA ARACNe networks | any `tcga_network` option | ~115 MB per child server | see the TCGA section below |
+
+The population-average baseline networks ship inside the RegNetAgents and CASCADE repositories. DepMap and the TCGA networks are optional: without them Orchestra still runs, with the matching evidence missing.
+
 Orchestra spawns RegNetAgents and CASCADE as subprocesses via the MCP stdio transport. It uses each child server's own `env/Scripts/python.exe` (Windows) or `env/bin/python` (Unix), so the child servers' Python environments are independent of Orchestra's.
 
 ## TCGA Tumor-State Networks (Optional)
@@ -51,13 +64,21 @@ If you leave these unset, Orchestra looks for `RegNetAgents` and `CASCADE` folde
 
 ## Verify Installation
 
-Run the unit tests (no child servers required):
+First check that Orchestra can find its child servers and data (read-only; downloads nothing):
+
+```bash
+python verify_setup.py
+```
+
+It lists anything missing, such as the CASCADE model checkpoint, and says which items are optional.
+
+Then run the unit tests (no child servers required):
 
 ```bash
 pytest tests/
 ```
 
-All 108 unit tests should pass. The 17 integration tests are skipped by default.
+All unit tests should pass. The integration tests are skipped by default.
 
 To run integration tests (requires running RegNetAgents and CASCADE):
 
@@ -98,7 +119,7 @@ To expose Orchestra as an MCP server to Claude Desktop, add it to your Claude De
 }
 ```
 
-Adjust paths for your installation. After restarting Claude Desktop, the three Orchestra tools (`causal_chain_analysis`, `validate_therapeutic_targets`, `effector_analysis`) will appear in the tools list.
+Adjust paths for your installation. After restarting Claude Desktop, the Orchestra tools (for example `causal_chain_analysis`, `validate_therapeutic_targets`, `analyze_gene_signature` and `compare_network_contexts`) will appear in the tools list.
 
 ## Troubleshooting
 
