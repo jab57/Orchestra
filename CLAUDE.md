@@ -222,8 +222,9 @@ cancer types, wants to compare rewiring patterns in multiple tumors, or wants to
 identify which cancer types show the most regulatory change for a specific gene.
 
 Steps — run exactly these tools in this order, nothing else:
-1. Ask the user to select 2–4 TCGA cancer types (do not run more than 4 — each
-   call takes from a few seconds to about 35 s, and results become difficult to compare beyond this).
+1. Ask the user to select 2–4 TCGA cancer types (do not run more than 4 —
+   results become difficult to compare beyond this; each call takes a few
+   seconds warm and up to about 35 s on the first call).
    If the user has not specified, suggest biologically related types (e.g. luad +
    lusc for lung, or hnsc + cesc for squamous epithelial) and wait for confirmation
    before proceeding.
