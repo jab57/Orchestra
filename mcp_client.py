@@ -243,10 +243,16 @@ def make_regnetagents_client(cwd: str | None = None) -> MCPClient:
     ``cwd`` defaults to REGNETAGENTS_SERVER_PATH, else a ``RegNetAgents`` folder next to Orchestra.
     """
     cwd = cwd or _server_dir("REGNETAGENTS_SERVER_PATH", "RegNetAgents")
+    # Orchestra never reads RegNetAgents' LLM-written domain analyses, and waiting for them can
+    # exceed TIMEOUT_NETWORK and drop the whole network result. Turn them off for this child only;
+    # ORCHESTRA_REGNETAGENTS_LLM=1 leaves RegNetAgents' own USE_LLM_AGENTS setting in charge.
+    extra = None
+    if os.environ.get("ORCHESTRA_REGNETAGENTS_LLM") != "1":
+        extra = {"USE_LLM_AGENTS": "false"}
     return MCPClient(
         server_name="RegNetAgents",
         command=_venv_python(cwd),
         args=["regnetagents_langgraph_mcp_server.py"],
         cwd=cwd,
-        env=_child_env(),
+        env=_child_env(extra),
     )

@@ -294,6 +294,7 @@ Key variables:
 | `REGNETAGENTS_SERVER_PATH` | `../RegNetAgents` | Path to the RegNetAgents server script or its folder |
 | `CASCADE_SERVER_PATH` | `../CASCADE` | Path to the CASCADE server script or its folder |
 | `USE_LLM_SYNTHESIS` | `false` | Enable LLM biological narrative in reports |
+| `ORCHESTRA_REGNETAGENTS_LLM` | unset | By default Orchestra starts RegNetAgents with its LLM analyses off (Orchestra does not use them and they slow calls down). Set to `1` to keep RegNetAgents' own `USE_LLM_AGENTS` setting |
 | `LLM_PROVIDER` | `ollama` | `ollama` \| `anthropic` |
 | `ORCHESTRA_SSL_NO_VERIFY` | — | Set to `1` on networks with corporate SSL inspection |
 | `NCBI_API_KEY` | — | NCBI API key for `novelty_assessment` (10 req/s with key, 3 without) |
