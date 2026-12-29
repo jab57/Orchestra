@@ -358,7 +358,7 @@ async def list_tools() -> list[Tool]:
                             "type": "string",
                             "enum": ["blca", "brca", "cesc", "coad", "hnsc", "kirc", "lihc", "luad", "lusc", "ov", "paad", "prad", "stad", "ucec"],
                         },
-                        "description": "2–4 TCGA cancer type codes to compare (e.g. [\"cesc\", \"hnsc\", \"luad\"]). Limit 4 — each call takes 2–3 minutes.",
+                        "description": "2–4 TCGA cancer type codes to compare (e.g. [\"cesc\", \"hnsc\", \"luad\"]). Limit 4 — a four-type comparison took about 4 s warm and 34 s on the first call.",
                         "minItems": 2,
                         "maxItems": 4,
                     },
