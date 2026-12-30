@@ -24,13 +24,14 @@ Orchestra spawns RegNetAgents and CASCADE as subprocesses via the MCP stdio tran
 
 ## TCGA Tumor-State Networks (Optional)
 
-The `tcga_network` options use 14 TCGA ARACNe networks that live in the RegNetAgents and CASCADE installations. Orchestra does not ship or redistribute them. They are published by Giorgi & Alvarez on Zenodo ([doi:10.5281/zenodo.22918956](https://doi.org/10.5281/zenodo.22918956)) under CC BY-NC-ND 4.0 (non-commercial; no sharing of modified versions). Each child server installs its own copy. For RegNetAgents, run this in its directory:
+The `tcga_network` options use 14 TCGA ARACNe networks that live in the RegNetAgents and CASCADE installations. Orchestra does not ship or redistribute them. They are published by Giorgi & Alvarez on Zenodo ([doi:10.5281/zenodo.22918956](https://doi.org/10.5281/zenodo.22918956)) under CC BY-NC-ND 4.0 (non-commercial; no sharing of modified versions). Each child server installs its own copy. For RegNetAgents, run this in its directory, using its own virtual environment. The first line adds the one extra package the script needs (`rdata`); without it the script stops with an error saying so:
 
 ```bash
+pip install -e ".[tcga]"
 python scripts/setup_tcga_networks.py --accept-license
 ```
 
-CASCADE has a separate setup step; follow the TCGA section of the [CASCADE README](https://github.com/jab57/CASCADE#readme).
+CASCADE has a separate setup step (in its folder: `python scripts/extract_tcga_networks.py --accept-license --output-dir data/networks/tcga`); see the TCGA section of the [CASCADE README](https://github.com/jab57/CASCADE#readme). Each step downloads from Zenodo, checks the file checksums and took about 4 minutes in a fresh-install test. Run `python verify_setup.py` afterwards: it should show "14 of 14 networks" for both servers.
 
 Do not share the locally built caches or use them for commercial work. Without them, the GREmLN population-average baseline analyses still work.
 

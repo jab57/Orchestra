@@ -6,7 +6,7 @@ Read-only: downloads nothing and changes nothing. Run from the Orchestra folder:
     python verify_setup.py
 
 Exit code 0 if the required items are present, 1 otherwise. Missing optional items
-(TCGA tumour networks) are reported as warnings, not failures.
+(TCGA tumour networks, DepMap file) are reported as warnings, not failures.
 """
 
 import os
@@ -88,6 +88,13 @@ def main() -> int:
         report(len(have) == len(TCGA_CODES), f"{name}: {len(have)} of {len(TCGA_CODES)} networks",
                "Run the TCGA setup step in that repo's README. Without it, tcga_network options fail; "
                "everything else works.", required=False)
+
+    print("\nOptional: DepMap CRISPR essentiality (about 413 MB, downloaded by hand)")
+    report(os.path.exists(os.path.join(cascade, "data", "depmap", "CRISPRGeneEffect.csv")),
+           "CASCADE: data/depmap/CRISPRGeneEffect.csv",
+           "Download CRISPRGeneEffect.csv from depmap.org/portal/download (latest DepMap Public release) "
+           "and put it in the CASCADE folder under data/depmap/. Without it, the DepMap evidence "
+           "source is missing; everything else works.", required=False)
 
     print()
     if problems:
