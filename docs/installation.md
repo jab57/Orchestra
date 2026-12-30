@@ -121,6 +121,15 @@ To expose Orchestra as an MCP server to Claude Desktop, add it to your Claude De
 
 Adjust paths for your installation. After restarting Claude Desktop, the Orchestra tools (for example `causal_chain_analysis`, `validate_therapeutic_targets`, `analyze_gene_signature` and `compare_network_contexts`) will appear in the tools list.
 
+Two things to get right in this file:
+
+- `command` must be the Python from the environment where you installed Orchestra's requirements. A different Python usually fails on a missing package.
+- In JSON, write Windows paths with doubled backslashes (`C:\\Dev\\...`) or forward slashes (`C:/Dev/...`).
+
+Settings in Orchestra's `.env` (such as `ORCHESTRA_SSL_NO_VERIFY=1` or the child-server paths) are also read when Claude Desktop starts the server, so you do not need to repeat them in the `env` block.
+
+If the Orchestra tools do not appear after a restart, open the server's log: `%APPDATA%\Claude\logs\mcp-server-orchestra.log` on Windows, or `~/Library/Logs/Claude/mcp-server-orchestra.log` on macOS. The first error in that file is almost always a wrong path or a missing package.
+
 ## Troubleshooting
 
 ### SSL verification errors
